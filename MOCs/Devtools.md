@@ -109,6 +109,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/claude-code-advisor/README|Claude Code advisor 활성화와 비활성화 명령]]
 - [[tech/devtools/naver-search-advisor-registration/README|Naver Search Advisor 사이트 등록]]
 - [[tech/devtools/google-search-console/README|Google Search Console]]
+- [[tech/devtools/meta-title-description/README|메타 제목과 설명]]
 
 ## Bridge Notes
 
