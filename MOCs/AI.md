@@ -152,6 +152,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/scion-agent-orchestration-02101198/README|https://github.com/googlecloudplatform/scion]]
 - [[tech/ai/agent-executor-runtime-5e864373/README|https://github.com/google/ax]]
 - [[tech/ai/mcp-context-forge-fe0ea4a7/README|https://github.com/IBM/mcp-context-forge]]
+- [[tech/ai/video-048264a3a06e/README|AI로 만든 웹사이트의 검색 등록과 메타 정보 점검]]
 
 ## Claude And Prompting
 
