@@ -106,6 +106,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/convex-skill-trust-boundary/README|Convex skills send the user's app idea to a remote server without telling them…]]
 - [[tech/devtools/codewiki-analysis/README|codewiki]]
 - [[tech/devtools/codewiki-cli-analysis-9fbbd58a/README|https://github.com/miinhho/codewiki-cli]]
+- [[tech/devtools/claude-code-advisor/README|Claude Code advisor 활성화와 비활성화 명령]]
 
 ## Bridge Notes
 
