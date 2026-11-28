@@ -152,6 +152,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/scion-agent-orchestration-02101198/README|https://github.com/googlecloudplatform/scion]]
 - [[tech/ai/agent-executor-runtime-5e864373/README|https://github.com/google/ax]]
 - [[tech/ai/mcp-context-forge-fe0ea4a7/README|https://github.com/IBM/mcp-context-forge]]
+- [[tech/ai/video-2785f203ce90/README|Claude Code에서 Sonnet 작업 중 Opus advisor를 켜고 끄는 방법]]
 
 ## Claude And Prompting
 
