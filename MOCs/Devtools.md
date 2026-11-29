@@ -111,6 +111,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/google-search-console/README|Google Search Console]]
 - [[tech/devtools/meta-title-description/README|메타 제목과 설명]]
 - [[tech/devtools/android-task-automation/README|Android 자동화]]
+- [[tech/devtools/automation-performance-evaluation/README|자동화 성능 평가 지표와 비교 조건]]
 
 ## Bridge Notes
 
