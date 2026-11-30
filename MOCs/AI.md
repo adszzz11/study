@@ -156,6 +156,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/sonnet-opus-role-split/README|Sonnet과 Opus의 코딩·자문 역할 분담]]
 - [[tech/ai/advisor-decision-points/README|Advisor를 호출하는 의사결정 시점]]
 - [[tech/ai/video-e6b029a9ffb1/README|Android 자동화 도구 Artemis의 저장소와 콘솔 소개]]
+- [[tech/ai/video-5e26e6120e1c/README|미국 디자이너들이 뽑은 디자이너 TOP 3]]
 
 ## Claude And Prompting
 
