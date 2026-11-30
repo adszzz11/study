@@ -113,6 +113,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/android-task-automation/README|Android 자동화]]
 - [[tech/devtools/automation-performance-evaluation/README|자동화 성능 평가 지표와 비교 조건]]
 - [[tech/devtools/user-interface-design/README|사용자 인터페이스 디자인]]
+- [[tech/devtools/dark-theme-web-design/README|다크 테마 웹 디자인]]
 
 ## Bridge Notes
 
