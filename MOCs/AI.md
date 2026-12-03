@@ -160,6 +160,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/embodied-skill-selection/README|From Internal Evidence to Behavioral Commitment in Embodied Skill Selection (ht…]]
 - [[tech/ai/molmoweb-visual-agents/README|Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement lea…]]
 - [[tech/ai/federated-llm-personalization/README|Federated LLM Personalization: from Fine-Tuning to Non-Parametric Agent Adaptat…]]
+- [[tech/ai/agentic-test-time-learning/README|From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathemat…]]
 
 ## Claude And Prompting
 
