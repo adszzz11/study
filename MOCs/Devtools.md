@@ -115,6 +115,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/user-interface-design/README|사용자 인터페이스 디자인]]
 - [[tech/devtools/dark-theme-web-design/README|다크 테마 웹 디자인]]
 - [[tech/devtools/coding-agent-team/README|From one Claude Code session to a team of agents (https://rjcorwin.github.io/bl…]]
+- [[tech/devtools/agent-ui-pattern-catalog-148b99aa/README|https://lucianlabs.dev/uxui-prompt/]]
 
 ## Bridge Notes
 
