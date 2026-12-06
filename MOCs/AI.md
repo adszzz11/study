@@ -163,6 +163,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/agentic-test-time-learning/README|From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathemat…]]
 - [[tech/ai/stock-research-harness-7434aaa6/README|https://axlabs-stock-harness.onpod.ai/]]
 - [[tech/ai/skilltide-skill-evolution/README|SKILLTIDE: Managing the Tencent Machine Learning Platform Agent with Evolving S…]]
+- [[tech/ai/ct-lung-function-regression/README|Decoding 기반 언어 모델 회귀를 활용한 CT 영상의 폐 기능 추정]]
 
 ## Claude And Prompting
 
