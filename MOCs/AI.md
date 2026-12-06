@@ -165,6 +165,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/skilltide-skill-evolution/README|SKILLTIDE: Managing the Tencent Machine Learning Platform Agent with Evolving S…]]
 - [[tech/ai/ct-lung-function-regression/README|Decoding 기반 언어 모델 회귀를 활용한 CT 영상의 폐 기능 추정]]
 - [[tech/ai/end-to-end-learning/README|딥러닝 모델의 End-to-End 학습]]
+- [[tech/ai/cellular-perturbation-signature-retrieva/README|세포 수준 교란 반응 시그니처를 이용한 표적 및 화합물 검색]]
 
 ## Claude And Prompting
 
