@@ -1,16 +1,17 @@
 ---
-date: 2026-11-26
+date: 2026-12-06
 tags: [tech, video]
 type: tech-video-digest
 status: draft
 ---
-# AI 취업 준비를 위한 논문 실적과 연구 부트캠프 소개
+# AI 취업 준비와 연구 논문, Aiffel AI Research Advanced Bootcamp 소개
 
-> **영상 요약**: 영상은 AI 취업 준비와 논문 실적을 연결하며 NeurIPS 로고와 함께 논문 한 편의 채택을 강조하는 자막을 보여준다. 이어 AI 연구 심화 부트캠프 홍보 배너와 AIFFEL 웹페이지의 폐 기능 관련 논문 및 MICCAI 표기를 제시한다. 커리큘럼 화면에는 월별 일정과 End-to-End 딥러닝 항목이 나오며, 직접 실습할 수 있다는 자막과 팀별 연구비를 언급하는 자막이 이어진다. 마지막에는 세포 수준의 perturbation signatures를 바탕으로 표적과 화합물을 검색하는 주제의 논문 제목이 표시되지만, 구체적인 연구 방법이나 결과는 제공된 관찰만으로 확인할 수 없다.
+> **영상 요약**: 발표자는 NeurIPS 로고를 띄운 뒤 논문 한 편이 채택되는 것만으로도 AI 취업 준비에서 큰 성과가 된다고 강조한다. 이어 Aiffel AI Research Advanced Bootcamp를 소개하며 CT 영상에서 폐 기능을 추정하는 MICCAI 논문 GPT-DBR과 딥러닝 모델을 End-to-End로 학습하는 커리큘럼을 보여준다. 팀당 연구비도 언급한다. 마지막에는 세포 수준의 교란 반응을 바탕으로 표적과 화합물을 검색하는 GeneSpeak-FP 논문을 보여주며, 댓글에 ‘AI’를 남기면 지원 링크를 제공한다고 안내한다.
 
 ## Topics
-- End-to-End 딥러닝 (영상 00:32)
-- 세포 수준 Perturbation Signatures 기반 표적·화합물 검색 (영상 00:47)
+- Decoding 기반 언어 모델 회귀를 활용한 CT 영상의 폐 기능 추정 (영상 00:26)
+- 딥러닝 모델의 End-to-End 학습 (영상 00:32)
+- 세포 수준 교란 반응 시그니처를 이용한 표적 및 화합물 검색 (영상 00:47)
 
 ## Creator caption (creator caption — 작성자 본인의 글, 음성·화면 근거 아님)
 > (없음)
@@ -29,4 +30,4 @@ status: draft
 - [[MOCs/AI]]
 
 ## Sources
-- https://www.instagram.com/p/DgE4eaPMfp0/?knvt=MzF1YThweGpveGpx
+- https://www.instagram.com/p/DgE4eaPMfp0/?hvrq=MzF1YThweGpveGpx
