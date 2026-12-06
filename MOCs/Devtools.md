@@ -117,6 +117,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/coding-agent-team/README|From one Claude Code session to a team of agents (https://rjcorwin.github.io/bl…]]
 - [[tech/devtools/agent-ui-pattern-catalog-148b99aa/README|https://lucianlabs.dev/uxui-prompt/]]
 - [[tech/devtools/design-rules-management/README|DESIGN.md를 활용한 프로젝트 디자인 규칙 관리]]
+- [[tech/devtools/single-html-architecture-diagram/README|단일 HTML 파일로 표현하는 앱 아키텍처 다이어그램]]
 
 ## Bridge Notes
 
