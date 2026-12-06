@@ -120,6 +120,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/single-html-architecture-diagram/README|단일 HTML 파일로 표현하는 앱 아키텍처 다이어그램]]
 - [[tech/devtools/software-security-review-skills/README|소프트웨어 보안 점검 스킬]]
 - [[tech/devtools/agent-ide-bugfix-testing/README|에이전트 IDE에서 봇을 활용한 버그 수정과 테스트]]
+- [[tech/devtools/docusaurus-docs-architecture/README|docusaurus]]
 
 ## Bridge Notes
 
