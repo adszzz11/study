@@ -123,6 +123,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/docusaurus-docs-architecture/README|docusaurus]]
 - [[tech/devtools/cursor-google-workspace-integration/README|Cursor 플러그인의 Google Workspace 연동]]
 - [[tech/devtools/stitch-mobile-ui-design/README|Stitch를 활용한 모바일 UI 시안 제작]]
+- [[tech/devtools/design-md-ui-style/README|DESIGN.md를 활용한 UI 스타일 정의]]
 
 ## Bridge Notes
 
