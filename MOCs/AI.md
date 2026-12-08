@@ -169,6 +169,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/video-f11d256ccda0/README|12월 6일 GitHub 주간 스타 TOP 5]]
 - [[tech/ai/video-7c818e5d0cbe/README|Orca가 1위에 오른 주간 GitHub TOP 10]]
 - [[tech/ai/ai-workflow-skill/README|Ask HN: Is AI "Skill" Irrelevant? (https://news.ycombinator.com/item?id=5079650…]]
+- [[tech/ai/unlabeled-prompt-optimization/README|Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Traje…]]
 
 ## Claude And Prompting
 
