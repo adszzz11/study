@@ -129,6 +129,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/todae-design-system-d1335b30/README|https://todae.omsoo.design/ko]]
 - [[tech/devtools/frostbyte-agent-project-tracker/README|Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code (…]]
 - [[tech/devtools/claude-code-release-analysis/README|v2.1.345 (https://github.com/anthropics/claude-code/releases/tag/v2.1.345)]]
+- [[tech/devtools/codex-skill-installer-guidance/README|(codex) Update skill installer post-install guidance (#507) (https://github.com…]]
 
 ## Bridge Notes
 
