@@ -128,6 +128,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/slack-bot-task-workflow/README|Slack을 통한 봇 작업 요청과 결과 확인]]
 - [[tech/devtools/todae-design-system-d1335b30/README|https://todae.omsoo.design/ko]]
 - [[tech/devtools/frostbyte-agent-project-tracker/README|Show HN: Frostbyte – A lightweight Linear alternative for you and Claude Code (…]]
+- [[tech/devtools/claude-code-release-analysis/README|v2.1.345 (https://github.com/anthropics/claude-code/releases/tag/v2.1.345)]]
 
 ## Bridge Notes
 
