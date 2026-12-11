@@ -1,23 +1,24 @@
 ---
-date: 2026-12-11
+date: 2026-12-12
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 릴리스 검토 경로 비교
+# Ecosystem · 릴리스 추적 기준 비교
 
-| 검토 경로 | 답하려는 질문 | 확보한 근거 | 후속 확인 |
-|---|---|---|---|
-| Release | 대상이 어느 버전인가? | 저장소, 태그, 짧은 commit 식별자, 화면 제목 | 변경 설명이 필요한 경우 릴리스 본문 |
-| Tags / Compare | 어느 버전에서 무엇이 바뀌었는가? | 태그 선택 UI와 로딩 오류 | 현재 사용 버전 또는 검토 기준 태그, 해당 범위의 diff |
-| Assets | 어떤 파일을 설치할 수 있는가? | `Assets 2`와 목록 로딩 오류 | 파일명, 유형, 지원 플랫폼, 체크섬 및 서명 정보 |
-| 대안 제품 자료 | 기능, 실행 환경, 배포 방식은 어떻게 다른가? | 공통 비교 항목을 채울 제품별 근거가 필요함 | 버전이 명시된 양쪽 제품 문서와 배포 자료 |
+[[tech/devtools/codex-rust-release/README|학습 경로]]
 
-`Copilot`, `Actions`, `Codespaces`는 수집본의 GitHub 공통 내비게이션에 등장한다. 이 항목들로 확인할 수 있는 것은 메뉴의 노출 여부까지다. 이 버전의 연동이나 경쟁 제품과의 차이를 판단하려면 해당 기능을 설명하는 제품 자료가 필요하다.
+| 추적 기준 | 적합한 용도 | 이 릴리스에서 확보한 정보 |
+|---|---|---|
+| GitHub Release URL | 이슈나 팀 문서에서 릴리스 기록 공유 | 정확한 페이지 URL과 제목 `Release 0.177.3` |
+| Git 태그 | 사람이 읽을 수 있는 버전 이름으로 테스트 결과 분류 | `rust-v0.177.3` |
+| Commit hash | 로컬 checkout이나 CI 기록의 소스 지점 대조 | 표시값 `58a34cd`. 로컬에 태그가 있으면 전체 hash 조회 가능 |
+| 다른 태그와의 비교 | 업그레이드 범위와 변경 파일 검토 | Compare UI와 로딩 오류. 기준 태그와 diff는 미확인 |
+| Asset 단위 기록 | 설치 파일을 식별하고 무결성 검증 | `Assets 2` 표시. 파일 목록과 검증 정보는 미확인 |
 
-[[tech/devtools/codex-rust-release/README|README]]
+이슈에는 URL과 태그를 함께 기록한다. CI에서는 확인한 전체 commit hash를 테스트 실행 결과에 연결한다. 업그레이드 검토에는 실제 사용 버전을 기준 태그로 적고, 배포 검증에는 실제 설치 파일을 기록한다.
 
 ## Sources
 
-- [GitHub Release rust-v0.177.0 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)

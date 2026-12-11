@@ -1,49 +1,47 @@
 ---
-date: 2026-12-11
+date: 2026-12-12
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# OpenAI Codex `rust-v0.177.0` 릴리스 분석
+# Codex rust-v0.177.3 릴리스와 버전 추적
 
-> **한 줄 정의**: `rust-v0.177.0`은 GitHub의 `openai/codex` 저장소에서 `Release 0.177.0`으로 표시되며, 짧은 commit 식별자 `bc9a4ef`가 함께 표시된 릴리스 태그다.
+> **한 줄 정의**: `rust-v0.177.3`은 `openai/codex` GitHub 저장소에서 `Release 0.177.3`으로 표시되며 short commit hash `58a34cd`가 함께 표시된 릴리스 태그다.
 
 ## Overview
 
-- **분류** — `devtools`. GitHub Releases의 버전 기록을 읽고 후속 검토에 필요한 근거를 정리한다.
-- **식별** — 저장소 `openai/codex`, 태그 `rust-v0.177.0`, 제목 `Release 0.177.0`, 짧은 commit 식별자 `bc9a4ef`.
-- **변경·배포** — 수집본에서 변경 내역 본문을 확인할 수 없다. `Compare`와 `Assets`에 로딩 오류가 표시되며, 자산은 표시 개수 `2`까지만 확인된다.
-- **기술 구성** — 태그에 `rust-` 접두사가 있다. crate 구성, 실행 경로, 런타임 의존성은 미확인이다.
+- 릴리스 URL, 태그, 표시된 commit hash를 함께 남기면 이슈, CI 결과, 배포 검토에서 같은 소스 지점을 대조할 수 있다.
+- 로컬 저장소에 태그가 있으면 Git으로 전체 commit hash를 확인할 수 있다. 업그레이드 범위를 검토할 때는 현재 사용 중인 태그를 기준으로 삼는다.
+- 수집 화면의 `Assets 2`는 표시 개수다. Compare와 Assets 목록에는 로딩 오류가 있었고, 수집된 본문에는 변경 항목이 없었다.
 
 ## Learning Path
 
-- [ ] [[tech/devtools/codex-rust-release/README|README]]에서 분석 범위와 활용 조건을 확인한다.
-- [ ] [[tech/devtools/codex-rust-release/01-overview|Overview]]에서 릴리스 식별 정보와 확인 가능한 범위를 읽는다.
-- [ ] [[tech/devtools/codex-rust-release/02-ecosystem|Ecosystem]]에서 Release, Compare, Assets의 역할을 비교한다.
-- [ ] [[tech/devtools/codex-rust-release/03-references|References]]에서 수집 출처와 추가로 필요한 근거를 확인한다.
-- [ ] [[tech/devtools/codex-rust-release/04-learning/01-getting-started|시작하기]]에서 태그, commit, 릴리스 제목을 추출한다.
-- [ ] [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|심화 실습]]에서 조회 오류와 불완전한 시각을 기록한다.
-- [ ] [[tech/devtools/codex-rust-release/05-projects|Projects]]에서 인벤토리 검증과 업그레이드 검토 카드를 작성한다.
-- [ ] [[tech/devtools/codex-rust-release/cheatsheet|Cheatsheet]]로 관찰값과 판정 상태를 대조한다.
+- [ ] [[tech/devtools/codex-rust-release/01-overview|Overview]] — 저장소, 태그, 커밋, Release의 관계 파악
+- [ ] [[tech/devtools/codex-rust-release/02-ecosystem|Ecosystem]] — 목적에 맞는 추적 기준 선택
+- [ ] [[tech/devtools/codex-rust-release/03-references|References]] — 인용할 정보와 미확인 항목 확인
+- [ ] [[tech/devtools/codex-rust-release/04-learning/01-getting-started|시작하기]] — 로컬 태그에서 전체 commit hash 조회
+- [ ] [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|Deep Dive]] — 기준 태그와 커밋 및 트리 비교
+- [ ] [[tech/devtools/codex-rust-release/05-projects|Projects]] — 릴리스 인벤토리, 업그레이드 검토, 배포 파일 검증 기록 작성
+- [ ] [[tech/devtools/codex-rust-release/cheatsheet|Cheatsheet]] — 식별값과 Git 명령 다시 확인
 
 ## When To Use
 
-- 릴리스 인벤토리에서 검토할 버전과 소스 리비전의 짧은 식별자를 기록할 때.
-- 수집 도구가 중복 표시를 통합하고 조회 실패 상태를 보존하는지 검증할 때.
-- 변경 범위와 배포 산출물 검토에 필요한 근거를 정리할 때.
+- 이슈, 테스트 결과, 배포 검토 문서에 정확한 릴리스 식별자를 남길 때
+- 로컬 checkout이나 CI가 기록한 소스 지점을 릴리스 태그와 대조할 때
 
 ## When Not To Use
 
-- 이 수집본만으로 기능 추가, 버그 수정, 호환성 또는 보안 영향을 판정하는 경우에는 릴리스 본문과 diff가 추가로 필요하다.
-- 설치 파일이나 지원 플랫폼을 정하는 경우에는 실제 자산 목록과 배포 정보가 필요하다.
+- 버전 번호만 보고 변경 범위, 하위 호환성, 보안 수정 여부를 판단해야 할 때. 실제 diff와 테스트 결과, 관련 공지가 필요하다.
+- 설치 파일과 지원 플랫폼을 선택하거나 무결성을 검증해야 할 때. Asset 목록과 파일별 검증 정보가 필요하다.
+- Rust crate 구성이나 runtime 구조를 분석할 때. 해당 commit의 소스 트리와 빌드 설정이 필요하다.
 
 ## Related Notes
 
 - [[MOCs/Index]]
 - [[MOCs/Devtools]]
-- [[tech/devtools/openai-codex-agent/README|OpenAI Codex Agent]]
+- [[tech/devtools/git/README|Git]]
 
 ## Sources
 
-- [GitHub Release rust-v0.177.0 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)

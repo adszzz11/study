@@ -1,28 +1,37 @@
 ---
-date: 2026-12-11
+date: 2026-12-12
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 릴리스 검토 Cheatsheet
+# Cheatsheet · 릴리스 식별과 Git 명령
 
-| 항목 | 빠른 기록 |
+[[tech/devtools/codex-rust-release/README|학습 경로]]
+
+| 항목 | 값 |
 |---|---|
-| 저장소 / 태그 | `openai/codex` / `rust-v0.177.0` |
-| 릴리스 제목 / 짧은 commit 식별자 | `Release 0.177.0` / `bc9a4ef` |
-| 태그 이벤트 | `imac-oai tagged this`, `10 Dec 22:03`. 연도·시간대 미확인 |
-| Compare | 로딩 오류. 기준 태그·diff 미확인 |
-| Assets | 표시 개수 `2`. 목록 조회 실패 |
-| 업그레이드 | 판정 보류 |
+| 저장소 | `openai/codex` |
+| 태그 | `rust-v0.177.3` |
+| 릴리스 제목 | `Release 0.177.3` |
+| 표시된 short commit hash | `58a34cd` |
+| 태깅 표시 | `andrewgu-oai` · `11 Dec 21:28` |
+| Assets | `Assets 2` 표시 · 파일 목록 미확인 |
 
-- 중복 표시를 통합할 때는 저장소와 태그를 함께 대조한다.
-- 조회 실패에는 실패 상태와 `null`을 기록한다. 빈 배열 `[]`은 조회에 성공했고 목록이 비어 있는 경우에 사용한다.
-- 시각을 정규화하려면 이벤트의 연도와 시간대를 확보한다.
-- 설치 판단에는 자산 목록과 지원 플랫폼을, 변경 판단에는 기준 태그와 diff를 확인한다.
+태그가 있는 로컬 저장소에서 실행한다. `BASE_TAG`에는 실제 사용 버전의 태그를 넣는다.
 
-[[tech/devtools/codex-rust-release/README|README]]
+```bash
+git rev-parse --verify 'refs/tags/rust-v0.177.3^{commit}'
+
+BASE_TAG='실제-기준-태그'
+git log --oneline "${BASE_TAG}..rust-v0.177.3"
+git diff --stat "${BASE_TAG}" rust-v0.177.3
+```
+
+- **소스 지점 대조**는 전체 hash 앞부분을 표시값 `58a34cd`와 비교한다.
+- **변경 검토**에는 기준 태그, diff, 테스트 결과를 남긴다.
+- **배포 검증**에는 파일명과 확인 가능한 checksum 또는 서명 검증 결과를 남긴다.
 
 ## Sources
 
-- [GitHub Release rust-v0.177.0 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
