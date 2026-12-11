@@ -1,33 +1,34 @@
 ---
-date: 2026-12-11
+date: 2026-12-12
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# OpenAI Codex 릴리스 개요
+# Overview · 릴리스 기록의 구조
+
+[[tech/devtools/codex-rust-release/README|학습 경로]]
 
 ## What
 
-GitHub 수집본은 `openai/codex`의 태그 `rust-v0.177.0`을 `Release 0.177.0`이라는 제목으로 표시한다. 태그 옆에는 짧은 commit 식별자 `bc9a4ef`가 보인다. 같은 값이 여러 번 등장해도 하나의 릴리스 기록으로 묶을 수 있다.
+`openai/codex`의 GitHub Release는 `rust-v0.177.3` 태그를 `Release 0.177.3`이라는 제목으로 제공한다. 수집 화면에 표시된 short commit hash는 `58a34cd`다.
 
 ## Why
 
-이 정보로 팀이 검토 중인 버전을 특정할 수 있다. 릴리스가 나온 배경이나 기능 추가, 버그 수정, 호환성 및 보안 영향은 변경 내역 본문과 diff가 확보될 때까지 판정을 보류한다. `Security and quality` 옆 숫자는 저장소 탐색 메뉴의 표시다.
+테스트 기록에 태그와 commit hash를 함께 남기면 버전 이름으로 검색하고 CI가 사용한 소스 지점과도 대조할 수 있다. 릴리스 제목과 URL을 더하면 팀원이 같은 GitHub 기록을 열 수 있다.
 
-## 릴리스 페이지에서 확인할 수 있는 항목
+## 특징
 
-| 항목 | 관찰값 | 확인 범위 |
+| 계층 | 수집 화면의 표시 | 활용과 한계 |
 |---|---|---|
-| 릴리스 | `openai/codex` · `rust-v0.177.0` · `Release 0.177.0` | 저장소, 태그, 화면 제목 |
-| 소스 리비전 | `bc9a4ef` | 짧은 식별자. 전체 commit hash와 변경 파일은 미확인 |
-| 태그 이벤트 | `imac-oai tagged this` · `10 Dec 22:03` | 화면에 표시된 계정과 문자열. 연도와 시간대는 미확인 |
-| 비교 | 태그 선택 UI와 로딩 오류 | 기준 태그와 diff는 미확인 |
-| 배포 | `Assets 2`와 목록 로딩 오류 | 표시 개수만 확인. 파일명, 유형, 플랫폼, 체크섬, 서명은 미확인 |
-| 제품 구조 | 태그의 `rust-` 접두사 | crate 구성, 실행 경로, API, 런타임 의존성은 미확인 |
+| 저장소 | `openai/codex` | 릴리스 기록의 소속을 식별한다. |
+| Git 태그와 커밋 | `rust-v0.177.3`, `58a34cd` | 버전 이름과 표시된 소스 지점을 기록한다. 전체 hash와 태그 객체 유형은 미확인이다. |
+| GitHub Release | `Release 0.177.3`, 태깅 표시 `andrewgu-oai`, `11 Dec 21:28` | 화면 표기를 인용한다. 연도와 시간대는 명시되지 않았다. |
+| Compare | 태그 선택 UI, 로딩 오류 | 비교 진입점이 있다. 기준 태그, commit 범위, diff는 미확인이다. |
+| Assets | `Assets 2`, 목록 로딩 오류 | 표시 개수를 기록한다. 파일명, 형식, 대상 플랫폼, checksum, 서명은 미확인이다. |
 
-[[tech/devtools/codex-rust-release/README|README]]
+`rust-` 접두사는 태그 이름의 일부다. Rust crate 구성과 runtime 구조는 해당 commit의 소스와 빌드 설정을 통해 별도로 확인한다. `0.177.3`의 마지막 숫자만으로 버그 수정 범위, 호환성, 보안 수정 여부를 판단할 수 없다.
 
 ## Sources
 
-- [GitHub Release rust-v0.177.0 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)

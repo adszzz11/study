@@ -1,24 +1,25 @@
 ---
-date: 2026-12-11
+date: 2026-12-12
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 참고 자료
+# References · 출처와 확인 범위
 
-| 자료 | 확인에 쓰는 항목 | 수집본 상태 |
-|---|---|---|
-| GitHub Release 헤더 | 저장소, 태그, 릴리스 제목, 짧은 commit 식별자 | 값 확인 |
-| 태그 이벤트 표시 | 계정과 화면 시각 | 원문 확인. 연도와 시간대는 미확인 |
-| 릴리스 본문 | 변경 배경, 기능, 수정과 호환성 영향 | 수집본에서 본문 미확인 |
-| Compare | 기준 태그와 변경 범위 | 로딩 오류 |
-| Assets | 배포 파일과 지원 플랫폼 | 표시 개수 `2`. 목록 로딩 오류 |
+[[tech/devtools/codex-rust-release/README|학습 경로]]
 
-분석 기준은 제공된 수집본이다. 이 문서들의 frontmatter 날짜는 노트 작성일이다. 태그 이벤트의 날짜를 정규화하려면 연도와 시간대를 포함한 이벤트 근거가 필요하다.
+| 항목 | 기록 |
+|---|---|
+| 저장소와 릴리스 | `openai/codex` · `Release 0.177.3` |
+| 태그와 표시 hash | `rust-v0.177.3` · `58a34cd` |
+| 태깅 표시 원문 | `andrewgu-oai` · `11 Dec 21:28` |
+| 릴리스 본문 | 수집된 본문에 변경 항목 없음 |
+| Compare | 수집 시 로딩 오류. 기준 태그, commit 범위, diff 미확인 |
+| Assets | `Assets 2` 표시. 목록 로딩 오류로 파일별 정보 미확인 |
 
-[[tech/devtools/codex-rust-release/README|README]]
+문서에서 릴리스를 인용할 때 저장소, 태그, 표시 hash와 아래 URL을 함께 남긴다. `11 Dec 21:28`은 화면 원문을 보존한다. 연도와 시간대가 확인되면 정규화된 시각을 별도 필드에 추가한다.
 
 ## Sources
 
-- [GitHub Release rust-v0.177.0 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.0)
+- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
