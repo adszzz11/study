@@ -1,34 +1,35 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Overview · 릴리스 기록의 구조
-
-[[tech/devtools/codex-rust-release/README|학습 경로]]
+# Overview
 
 ## What
 
-`openai/codex`의 GitHub Release는 `rust-v0.177.3` 태그를 `Release 0.177.3`이라는 제목으로 제공한다. 수집 화면에 표시된 short commit hash는 `58a34cd`다.
+`rust-v0.177.4`는 `openai/codex` 저장소의 릴리스 태그다. GitHub 릴리스 페이지에는 버전 `0.177.4`, 짧은 commit SHA `50c90d2`, 직전 릴리스와의 비교 범위가 표시됐다.
 
 ## Why
 
-테스트 기록에 태그와 commit hash를 함께 남기면 버전 이름으로 검색하고 CI가 사용한 소스 지점과도 대조할 수 있다. 릴리스 제목과 URL을 더하면 팀원이 같은 GitHub 기록을 열 수 있다.
+마지막 버전 숫자가 `.3`에서 `.4`로 증가했다. 버그 수정, 호환성, 성능 개선 여부를 판단하려면 실제 변경을 확인해야 한다. 수집본의 Changelog는 `rust-v0.177.3...rust-v0.177.4` 범위까지 제공한다.
 
-## 특징
+`Latest`는 당시 릴리스 페이지의 표시 상태다. `223 commits to main since this release`는 게시 이후 `main`에 대한 수치다. 두 릴리스 사이의 commit 목록은 두 태그를 기준으로 별도로 구한다.
 
-| 계층 | 수집 화면의 표시 | 활용과 한계 |
+## Features
+
+| 관찰 지점 | 수집본의 근거 | 검증에 필요한 정보 |
 |---|---|---|
-| 저장소 | `openai/codex` | 릴리스 기록의 소속을 식별한다. |
-| Git 태그와 커밋 | `rust-v0.177.3`, `58a34cd` | 버전 이름과 표시된 소스 지점을 기록한다. 전체 hash와 태그 객체 유형은 미확인이다. |
-| GitHub Release | `Release 0.177.3`, 태깅 표시 `andrewgu-oai`, `11 Dec 21:28` | 화면 표기를 인용한다. 연도와 시간대는 명시되지 않았다. |
-| Compare | 태그 선택 UI, 로딩 오류 | 비교 진입점이 있다. 기준 태그, commit 범위, diff는 미확인이다. |
-| Assets | `Assets 2`, 목록 로딩 오류 | 표시 개수를 기록한다. 파일명, 형식, 대상 플랫폼, checksum, 서명은 미확인이다. |
+| 릴리스 식별 | 버전, 태그, 짧은 SHA | 체크아웃한 태그의 전체 commit SHA |
+| 게시 기록 | `github-actions`, `12 Dec 21:59` | 정확한 게시 시각이 필요하면 시간대가 포함된 기록. 빌드·테스트·서명·업로드가 중요하면 해당 workflow 실행 기록 |
+| 변경 추적 | Full Changelog의 두 태그 | 개별 commit, 변경 파일, 기존 작업의 실행 결과 |
+| 배포 산출물 | `Assets 196`, 목록 로딩 오류 | 파일명, OS, CPU architecture, 패키지 형식, checksum 및 서명 제공 여부 |
 
-`rust-` 접두사는 태그 이름의 일부다. Rust crate 구성과 runtime 구조는 해당 commit의 소스와 빌드 설정을 통해 별도로 확인한다. `0.177.3`의 마지막 숫자만으로 버그 수정 범위, 호환성, 보안 수정 여부를 판단할 수 없다.
+수집본은 GitHub 릴리스 메타데이터와 배포 산출물 수를 보여준다. 내부 모듈, Rust crate 구성, 런타임 동작은 코드와 실행 결과를 통해 확인할 항목이다.
+
+[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)

@@ -1,24 +1,23 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Ecosystem · 릴리스 추적 기준 비교
+# Ecosystem
 
-[[tech/devtools/codex-rust-release/README|학습 경로]]
-
-| 추적 기준 | 적합한 용도 | 이 릴리스에서 확보한 정보 |
+| 비교 대상 | 비교 목적 | 현재 근거와 다음 확인 항목 |
 |---|---|---|
-| GitHub Release URL | 이슈나 팀 문서에서 릴리스 기록 공유 | 정확한 페이지 URL과 제목 `Release 0.177.3` |
-| Git 태그 | 사람이 읽을 수 있는 버전 이름으로 테스트 결과 분류 | `rust-v0.177.3` |
-| Commit hash | 로컬 checkout이나 CI 기록의 소스 지점 대조 | 표시값 `58a34cd`. 로컬에 태그가 있으면 전체 hash 조회 가능 |
-| 다른 태그와의 비교 | 업그레이드 범위와 변경 파일 검토 | Compare UI와 로딩 오류. 기준 태그와 diff는 미확인 |
-| Asset 단위 기록 | 설치 파일을 식별하고 무결성 검증 | `Assets 2` 표시. 파일 목록과 검증 정보는 미확인 |
+| Codex `rust-v0.177.3` 유지 | 기존 환경을 업그레이드 테스트의 기준으로 삼는다. | 비교 시작 태그로 확인됐다. 기존 작업의 실행 결과를 기준값으로 기록한다. |
+| Codex `rust-v0.177.4` 채택 | 설치 및 검증 대상을 릴리스 태그로 고정한다. | 태그와 짧은 SHA가 확인됐다. 해당 플랫폼의 asset과 변경 영향을 검증한다. |
+| Codex `main` 추적 | 릴리스 이후 개발 진행 상황을 조사한다. | 수집 당시 223개 commit이 표시됐다. 개별 변경과 후속 배포 여부는 별도 확인한다. |
+| GitHub Copilot 검토 | 외부 AI coding agent 비교 후보를 정한다. | GitHub 공통 메뉴에서 제품명과 간단한 소개가 보인다. 기능, 실행 방식, 통합 범위와 비용을 비교하려면 각 제품의 공식 자료와 동일 과제의 평가가 필요하다. |
 
-이슈에는 URL과 태그를 함께 기록한다. CI에서는 확인한 전체 commit hash를 테스트 실행 결과에 연결한다. 업그레이드 검토에는 실제 사용 버전을 기준 태그로 적고, 배포 검증에는 실제 설치 파일을 기록한다.
+버전 유지와 채택을 비교할 때는 팀이 자주 쓰는 작업을 동일한 입력으로 실행하고 결과를 기록한다. [[tech/devtools/codex-rust-release/05-projects|업그레이드 회귀 검증]]
+
+[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)

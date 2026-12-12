@@ -1,35 +1,43 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Deep Dive · 두 태그의 비교 범위
+# Deep Dive
 
-[[tech/devtools/codex-rust-release/README|학습 경로]]
+## Commit과 최종 파일 상태
 
-## 비교 기준 정하기
+두 태그를 확인한 clone에서 실행한다.
 
-팀에서 실제로 사용하는 버전의 태그를 선택한다. 아래 `BASE_TAG`에는 그 태그 이름을 넣는다. 두 태그가 로컬에 있어야 한다.
-
-```bash
-BASE_TAG='실제-기준-태그'
-git rev-parse --verify "refs/tags/${BASE_TAG}^{commit}"
-git rev-parse --verify 'refs/tags/rust-v0.177.3^{commit}'
-
-git log --oneline "${BASE_TAG}..rust-v0.177.3"
-git diff --stat "${BASE_TAG}" rust-v0.177.3
+```sh
+git log --oneline rust-v0.177.3..rust-v0.177.4
+git diff --stat rust-v0.177.3 rust-v0.177.4
+git diff --name-status rust-v0.177.3 rust-v0.177.4
 ```
 
-- `git log`는 대상 태그에서 도달할 수 있고 기준 태그에서는 도달할 수 없는 커밋을 보여 준다.
-- `git diff --stat`은 두 태그가 가리키는 소스 트리의 파일별 변경 규모를 보여 준다. 동작이나 호환성을 검토할 때는 관련 파일의 diff와 테스트 결과를 함께 확인한다.
-- 결과에 기준 태그와 대상 태그의 전체 commit hash를 적어 비교 범위를 재현할 수 있게 한다.
+- `git log A..B`는 B에서 조상 방향으로 도달할 수 있는 commit 중 A에서도 도달할 수 있는 commit을 제외해 보여준다.
+- `git diff --stat A B`는 두 끝점의 최종 파일 상태 간 차이를 요약한다. 중간에 적용했다가 되돌린 변경은 commit 목록에 남을 수 있다.
+- 변경 파일을 찾았으면 `git diff A B -- 경로`로 해당 파일을 조사하고, 사용 중인 기능에 어떤 영향이 있을지 가설을 기록한다.
 
-## 수집 상태 기록하기
+## Asset 검증
 
-Compare는 로딩 오류로 diff를 확인할 수 없었다. Assets는 화면에 표시된 개수 `2`와 파일 목록 미확인 상태를 함께 기록한다. 파일명, 플랫폼, checksum 및 서명은 파일과 관련 검증 정보가 확보된 시점에 기록한다.
+확보한 산출물마다 다음 항목을 채운다. 제공 여부를 확인하지 못한 항목은 `미확인`으로 기록한다.
+
+| 항목 | 기록할 내용 |
+|---|---|
+| 배포 파일 | 파일명, 다운로드 URL, 릴리스 태그, 패키지 형식 |
+| 대상 환경 | OS, CPU architecture, 실제 테스트한 환경 |
+| 무결성 | 공식 checksum 또는 서명 자료의 위치와 대조 결과 |
+
+`Assets 196`은 수집 화면의 표시 수치다. 실제 파일을 식별한 뒤 설치 재현 여부를 확인한다.
+
+[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+- [GitHub Compare](https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4)
+- [git-log](https://git-scm.com/docs/git-log)
+- [git-diff](https://git-scm.com/docs/git-diff)
