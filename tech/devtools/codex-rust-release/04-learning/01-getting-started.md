@@ -1,25 +1,39 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 시작하기 · 태그를 커밋으로 해석하기
+# 시작하기
 
-[[tech/devtools/codex-rust-release/README|학습 경로]]
+## 릴리스 식별자 기록
 
-1. 릴리스 페이지의 태그 `rust-v0.177.3`과 short commit hash `58a34cd`를 기록한다.
-2. 해당 태그가 이미 있는 `openai/codex` 로컬 저장소에서 다음 명령을 실행한다. 네트워크 요청 없이 수행할 수 있다.
+| 구분 | 값 |
+|---|---|
+| 표시 버전 | `0.177.4` |
+| Git 태그 | `rust-v0.177.4` |
+| 화면에 표시된 짧은 commit SHA | `50c90d2` |
+| 비교 시작 태그 | `rust-v0.177.3` |
 
-```bash
-git rev-parse --verify 'refs/tags/rust-v0.177.3^{commit}'
+## 로컬 clone에서 대조
+
+두 태그가 있는 `openai/codex` clone에서 실행한다. `^{commit}`은 태그가 가리키는 commit을 확인하는 Git revision 표기다.
+
+```sh
+git rev-parse --verify 'rust-v0.177.3^{commit}'
+git rev-parse --verify 'rust-v0.177.4^{commit}'
 ```
 
-3. 출력된 전체 hash의 앞부분이 `58a34cd`와 일치하는지 확인한다. 일치하면 전체 hash를 기록한다. 오류가 나면 저장소와 로컬 태그 보유 여부를 확인하고, hash가 다르면 사용한 저장소와 태그 ref를 다시 확인한 뒤 대조 상태를 보류한다.
+- [ ] 두 명령이 전체 SHA를 반환했는지 확인한다.
+- [ ] `.4`의 전체 SHA가 수집본의 `50c90d2`로 시작하는지 확인한다.
+- [ ] 태그가 빠져 있으면 공식 저장소가 설정된 remote를 확인하고 필요한 태그를 가져온 뒤 다시 실행한다.
 
-`refs/tags/`는 태그 ref를 지정한다. `^{commit}`은 태그가 가리키는 커밋을 해석하며, 커밋으로 해석할 수 없으면 명령이 실패한다.
+다음 실습에서 두 태그의 변경을 조사한다. [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|Deep Dive]]
+
+[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+- [git-rev-parse](https://git-scm.com/docs/git-rev-parse)

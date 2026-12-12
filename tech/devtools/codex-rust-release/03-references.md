@@ -1,25 +1,25 @@
 ---
-date: 2026-12-12
+date: 2026-12-13
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# References · 출처와 확인 범위
+# References
 
-[[tech/devtools/codex-rust-release/README|학습 경로]]
-
-| 항목 | 기록 |
+| 자료 | 읽는 목적 |
 |---|---|
-| 저장소와 릴리스 | `openai/codex` · `Release 0.177.3` |
-| 태그와 표시 hash | `rust-v0.177.3` · `58a34cd` |
-| 태깅 표시 원문 | `andrewgu-oai` · `11 Dec 21:28` |
-| 릴리스 본문 | 수집된 본문에 변경 항목 없음 |
-| Compare | 수집 시 로딩 오류. 기준 태그, commit 범위, diff 미확인 |
-| Assets | `Assets 2` 표시. 목록 로딩 오류로 파일별 정보 미확인 |
+| GitHub Releases 원문 | 버전, 태그, 게시자, Full Changelog, Assets 표시를 확인한다. |
+| GitHub Compare | 직전 태그와 현재 태그의 변경 검토를 시작한다. |
+| Git 매뉴얼 | `git log`의 revision 범위와 `git diff`의 비교 대상을 확인한다. |
 
-문서에서 릴리스를 인용할 때 저장소, 태그, 표시 hash와 아래 URL을 함께 남긴다. `11 Dec 21:28`은 화면 원문을 보존한다. 연도와 시간대가 확인되면 정규화된 시각을 별도 필드에 추가한다.
+수집본에서 확인한 핵심 근거는 릴리스 페이지다. Compare URL과 Git 매뉴얼은 후속 실습에 사용한다. 릴리스 페이지를 다시 볼 때는 조회 시점을 기록한다. `Latest`와 `main`의 commit 수는 바뀔 수 있다.
+
+[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- [GitHub · Release 0.177.3 · openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.177.3)
+- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+- [GitHub Compare](https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4)
+- [git-log](https://git-scm.com/docs/git-log)
+- [git-diff](https://git-scm.com/docs/git-diff)
