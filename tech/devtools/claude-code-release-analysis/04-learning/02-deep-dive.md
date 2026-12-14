@@ -1,41 +1,52 @@
 ---
-date: 2026-12-11
+date: 2026-12-15
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 심화 실습
+# Deep Dive · 실행 환경 검증
 
-## 1. Enterprise 로그인과 권한
+[[tech/devtools/claude-code-release-analysis/README|릴리스 분석]]
 
-테스트 사용자와 관리 정책을 적용한 환경을 사용한다. Workforce Identity의 경우 사용자 업데이트 전에 관리자가 `/gateway-sign-in/callback`으로 끝나는 전체 redirect 주소를 Identity Provider에 등록한다. Vertex AI 또는 Foundry 관리 조직에서는 `/login`에서 조직 인증을 확인한다. 적용된 sandbox 설정은 `claude doctor`로 점검한다.
+## 대화형과 무인 실행의 권한
 
-| 비교할 조건 | 확인할 결과 |
+테스트 저장소에 `sample.txt`를 두고 아래 읽기 전용 명령을 Claude Code의 Bash 도구로 각각 요청한다. 직접 터미널에서 실행하면 Claude Code의 승인 동작을 관찰할 수 없으므로 같은 설정으로 각 클라이언트를 실행하고 승인 프롬프트, 종료 상태, 출력을 기록한다.
+
+```bash
+sed -n '1p' sample.txt
+printf '%s\n' sample.txt | xargs sed -n '1p'
+printf '%s\n' "$PWD"
+```
+
+- `Bash(sed *)` 같은 기존 allow rule로 직접 호출과 `xargs` 경유 호출을 비교한다. `xargs`가 실행하는 명령에는 해당 rule이 적용되지 않아 대화형에서는 승인을 요청하고 `claude -p`에서는 거부된다.
+- Agent SDK와 GitHub Actions에서는 `$PWD`처럼 shell 구문을 쓰는 읽기 전용 명령에도 앱 권한 또는 Bash allow rule이 필요하다. 팀에서 실제로 허용한 설정으로 결과를 확인한다.
+
+## 세션과 파일 복원
+
+1. VS Code 테스트 파일에서 편집한 뒤 저장을 보류한다. 해당 파일을 @-mention해 모델이 버퍼 변경을 참조하는지 본다.
+2. 테스트 메시지로 subagent를 시작하고 그 메시지를 제거하는 `/rewind`를 수행한다. 대화가 지정한 시점으로 돌아왔는지, 해당 subagent가 종료됐는지, 메시지 전의 저장되지 않은 편집이 남는지 각각 확인한다.
+3. `/compact` 직후 다른 작업을 요청하고 그 요청이 처리되는지 본다. `--rewind-files`를 쓰는 자동화는 사용 가능한 백업이 없어 복원 파일이 0개일 때 종료 코드 `1`을 처리한다.
+
+## MCP skill·tool·task
+
+| 실습 | 관찰할 결과 |
 |---|---|
-| Auto mode + Bash 전체 `ask` + sandbox 안에서 읽기 명령 실행 | `sandbox.autoAllowBashIfSandboxed`가 켜져 있어도 Bash 권한 확인이 적용된다. |
-| 관리자가 허용한 테스트 사이트와 나머지 사이트에 대한 일괄 `ask` | `permissions.webFetchAllowRulesSkipAsk`를 켠 상태에서 관리자가 허용한 사이트는 확인이 생략되고, 일반 테스트 사이트에는 `ask`가 적용된다. |
-| 동일한 간단한 Bash 요청에 skill·command·agent hook 또는 settings·plugin hook 적용 | Auto mode가 앞의 세 출처에서 내린 승인을 무시하는지, settings·plugin hook의 승인 자격이 유지되는지 비교한다. |
-| `sandbox.allowManagedExcludedCommandsOnly`를 켠 환경 | 테스트용 제외 명령을 사용자 설정과 managed settings에 번갈아 두고 administrator의 제외 규칙만 적용되는지 확인한다. |
+| 관리되는 Bedrock·Vertex·Foundry 등에서 `disableDirectMcpSkills=false` 설정 후 MCP skill 제공 | 대화형 클라이언트에서 skill 로딩을 확인한다. `claude -p`는 이 베타의 지원 범위 밖이다. |
+| 테스트 HTTP 서버에서 도구 목록 변경 | 세션에서 갱신된 도구가 보이는지 확인한다. 초기 목록의 잘림이나 로딩 중 변경이 세션 전체에 영향을 주던 문제가 수정됐다. |
+| Fork와 VS Code·Claude Desktop subagent에서 장시간 tool call 실행 | 요청이 종료될 때까지 결과를 관찰한다. `CLAUDE_CODE_DISABLE_MCP_TASKS=1`로 다시 시작하고 MCP tasks가 꺼졌는지 확인한다. |
 
-한 번에 하나의 조건을 바꾸고 도구, 규칙 출처, hook 출처, prompt 유무, 최종 결과를 기록한다.
+## 기업 환경 호환성
 
-## 2. 선택한 모델과 요청 관측값 비교
+- `CLAUDE_CONFIG_DIR` 사용 시 `~/.claude` 지침이 자동으로 로딩되지 않는다. 전역 지침이 필요하면 별도 config의 `CLAUDE.md`에 아래 참조를 추가하고, 그 디렉터리의 `rules`를 `~/.claude/rules`에 연결한다.
 
-1. Bedrock·Vertex·Foundry의 테스트 계정에서 `/model`로 선택 가능한 모델을 기록하고 짧은 요청을 보낸다. Bedrock·Vertex에서는 리전과 `[1m]` 설정의 경고도 기록한다.
-2. 설정한 Enterprise 기본값과 사용자 저장 모델을 함께 기록한다. Gateway를 쓰면 `ANTHROPIC_BASE_URL` 환경에서 한 세션을 재개해 모델 ID와 다음 요청의 성공 여부를 확인한다.
-3. OpenTelemetry에서 `canonical_model`, 요청 비용, context window 크기를 확인한다. 실제 hook payload에 들어온 `model`과 `context_window.context_window_size`도 남긴다. Context window 크기와 토큰 사용량은 별도 열에 둔다.
-4. Web에서 `/autocompact` 값을 설정한 뒤 동일 모델의 새 cloud 세션에서 유지되는지 본다. Terminal·VS Code에서 비교할 경우 v2.1.340 이상을 사용한다.
+  ```markdown
+  @~/.claude/CLAUDE.md
+  ```
 
-## 3. Runner 상태와 종료 확인
-
-- 등록 중 runner가 `/healthz`에 응답하지 않는 구간과 등록 완료 시점을 기록한다. Liveness probe 허용 시간이 2분 이상인지 확인한다.
-- 테스트 저장소에서 `--push-outcome-on-release`를 켜고 새 세션 디스크를 할당한다. Push가 지연될 때 세션 종료 시각과 원격 브랜치의 commit을 대조한다. 세션 유지 상한은 15분이며 runner 종료 유예는 최소 110초다.
-- `--hooks-dir`을 쓰는 배포는 시작 로그에서 hook 디렉터리 오류와 60초 중단 조건을 확인한다. 실패한 `PreToolUse` hook에 대해 검사되지 않은 tool call 로그와 시작 단계별 소요 시간을 찾는다.
-- Custom Git wrapper를 쓰면 세션 시작과 plugin 설치에서 새 인자를 전달하는지 확인한다. TLS 검사 proxy가 있으면 Anthropic-managed Git의 `GIT_SSL_CAINFO`가 올바른 CA 파일을 가리키는지 점검한다. Host·project에 같은 background hook이 있으면 어느 쪽에서 몇 번 실행됐는지 확인한다.
-
-[[tech/devtools/claude-code-release-analysis/README|Claude Code v2.1.345 릴리스 분석]]
+- TLS는 CA로 표시되지 않았거나 다른 용도로 제한된 신뢰 root·intermediate 인증서를 거부한다. Staging에서 현재 체인을 확인하고, 해당 시 인증서를 재발급해 이전 사본을 교체한다.
+- Custom base URL, gateway, Bedrock·Vertex·Foundry에서는 첫 응답 대기 한도가 5분이다. 원인 불명의 `400`에 대한 복구가 일어난 세션은 한 번 재시도한 뒤 선택적 API 기능을 끄며 `/clear`로 해당 상태를 초기화할 수 있다.
 
 ## Sources
 
-- [Claude Code v2.1.345 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- [Claude Code v2.1.347 공식 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)

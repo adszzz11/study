@@ -1,5 +1,5 @@
 ---
-date: 2026-12-11
+date: 2026-12-15
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,36 +7,29 @@ status: draft
 
 # Cheatsheet
 
-## 명령과 설정
+[[tech/devtools/claude-code-release-analysis/README|릴리스 분석]]
 
-| 항목 | 확인할 내용 |
+## 명령과 단축키
+
+| 명령·입력 | v2.1.347 동작 |
 |---|---|
-| `claude --version` / `claude doctor` | 설치 버전과 설정 진단. Doctor는 대부분의 잘못된 managed sandbox 값을 표시한다. |
-| `/workflows` → `p` | 실패·중단 workflow 재개. 완료 agent는 다시 실행하지 않는다. |
-| `/changelog` | 최근 업데이트 이후 변경을 조회하고 검색한다. `/release-notes`도 동작한다. |
-| `/login` | 관리형 Enterprise 조직에서 Vertex AI Workforce Identity 또는 Foundry Entra ID 로그인. |
-| `claude auth login` / `claude auth logout` | 기존 `claude login`·`claude logout`이 안내하는 CLI 명령. |
-| `permissions.webFetchAllowRulesSkipAsk` | 관리자가 허용한 WebFetch 사이트는 일괄 `ask`가 있어도 확인 생략. |
-| `sandbox.allowManagedExcludedCommandsOnly` | Sandbox 제외 명령을 관리자만 지정. |
-| `sandbox.autoAllowBashIfSandboxed` | Auto mode에서 sandboxed Bash를 자동 승인하지 않는다. Bash 전체 `ask` 적용. |
-| `/model` / `modelPicker` | 실제 가용 모델 선택 확인. Bedrock·Vertex에서 이전 버전을 포함한 목록을 관리. |
-| `/fast` | 구독자의 usage credits 사용 안내 확인. Remote Control 모델 메뉴 전환은 지원 세션에서 v2.1.340 이상. |
-| `/autocompact` | 같은 모델의 이후 cloud 세션 대부분에 값 저장. Terminal·VS Code는 v2.1.340 이상. |
-| `canonical_model` / `context_window.context_window_size` | 각각 OTel의 provider 공통 모델 이름과 hook이 받는 context window 크기. |
+| `/code-review` | Graphite·git-town 스택에서 대상을 생략하면 현재 브랜치만 검토한다. |
+| `/code-review origin/main...HEAD plus uncommitted changes` | 공식 릴리스 노트의 전체 스택 및 미커밋 변경 포함 예시다. |
+| `/eval-builder` | 유료 플랜 베타에서 과거 PR로 `REVIEW.md` 변경을 평가한다. |
+| `Ctrl+X Y` / `Ctrl+X O` | 터미널 승인 프롬프트에서 각각 항상 허용, 한 번 허용을 선택한다. |
+| `/rewind` / `--rewind-files` | 제거된 메시지가 시작한 에이전트를 정리한다. CLI 파일 복원에서 사용 가능한 백업이 없어 복원된 파일이 없으면 종료 코드는 `1`이다. |
+| `/clear` | 원인 불명의 gateway `400` 복구 과정에서 꺼진 선택적 API 기능의 세션 상태를 초기화한다. |
+| `/logout` / `claude auth logout` | 지원 서버에 최근 MCP 로그인 폐기를 요청하고 폐기할 수 없었던 로그인을 경고한다. |
 
-## Runner 수치와 조건
+## 업그레이드 체크
 
-| 항목 | 릴리스 노트 기준 |
-|---|---|
-| 등록 중 `/healthz` | 응답 없음. Liveness probe에 2분 이상 부여. |
-| Runner 종료 | 최소 110초 유예. |
-| 느린 push | `--push-outcome-on-release`로 세션이 최대 15분 유지될 수 있음. 해당 옵션 사용 시 세션별 새 디스크 사용. |
-| `--hooks-dir` | 60초 동안 멈추거나 오류가 나면 runner 또는 세션 시작 실패 가능. |
-| TLS 검사 proxy | Anthropic-managed Git에 `GIT_SSL_CAINFO`로 CA 파일 지정. |
-| Prompt 교체 | Wrapper prompt flag의 `-file` 형식 사용. 텍스트 flag는 서버 프롬프트에 추가. |
-
-[[tech/devtools/claude-code-release-analysis/README|Claude Code v2.1.345 릴리스 분석]]
+- [ ] 별도 `CLAUDE_CONFIG_DIR`에서 필요한 전역 지침을 명시적으로 가져오고 `rules` 연결을 확인한다.
+- [ ] 사내 신뢰 root·intermediate 인증서의 CA 표시 및 용도 제한을 확인한다.
+- [ ] 직접 Bash 호출과 `xargs` 경유 호출의 승인 결과를 비교한다. SDK·Actions에서는 shell 구문을 포함한 읽기 전용 명령의 권한도 확인한다.
+- [ ] MCP skill 베타는 관리 설정 `disableDirectMcpSkills=false`와 지원 클라이언트를 확인한다. MCP tasks 중지는 `CLAUDE_CODE_DISABLE_MCP_TASKS=1`로 검증한다.
+- [ ] Self-hosted runner의 `--environment-secret-file`, `GET /healthz`의 `connected`·`last_error`, 중첩 런타임 버전을 확인한다.
+- [ ] `claude_code.llm_request`에서 `gen_ai.request.model`의 `[1m]` 제거, `gen_ai.response.id`의 메시지 ID 전환 및 실패 시 생략을 반영한다.
 
 ## Sources
 
-- [Claude Code v2.1.345 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- [Claude Code v2.1.347 공식 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)

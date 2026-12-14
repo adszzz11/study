@@ -1,43 +1,49 @@
 ---
-date: 2026-12-11
+date: 2026-12-15
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 시작하기
+# 시작하기 · 첫 리뷰 비교
 
-## 준비
+[[tech/devtools/claude-code-release-analysis/README|릴리스 분석]]
 
-- 작은 연습 저장소를 사용한다. Workflow의 단계별 출력과 실행 전후 파일 차이를 쉽게 확인할 수 있도록 작업 범위를 정한다.
-- 터미널에서 설치 버전과 설정 진단 결과를 확인한다. 이 노트의 관찰 기준은 v2.1.345다.
+## 실습 환경
+
+테스트 저장소와 비교 가능한 과거 PR 몇 개를 준비한다. 각 PR의 base·head SHA, 미커밋 변경 포함 여부, 리뷰가 포착해야 할 문제와 허용할 패턴을 기록한다.
 
 ```bash
 claude --version
-claude doctor
 git status --short
+git log --oneline origin/main..HEAD
 ```
 
-## 실습 1. Workflow 중단과 재개
+`origin/main`은 예시의 기준 브랜치다. 대상 저장소의 실제 base를 확인하고, 비교하는 두 실행에서 같은 diff를 사용한다.
 
-1. Claude Code에서 두 subagent가 서로 다른 폴더를 읽고 각자 요약하는 작은 workflow를 요청한다. 두 결과는 별도 단계로 확인할 수 있게 요청한다.
-2. 한 agent가 완료되고 다른 agent가 진행 중일 때 workflow를 중단한다. 완료 agent와 중단된 agent의 이름·상태를 기록한다.
-3. `/workflows`에서 해당 workflow를 선택하고 `p`를 누른다.
-4. 완료 agent에 새 실행이 생기지 않고 남은 작업이 진행되는지 확인한다. 두 agent가 모두 끝났다면 읽을 범위를 조정해 다시 시도한다.
-5. 파일 쓰기를 추가한 실습이라면 중단 전후에 `git status --short`와 `git diff`를 비교한다. 미추적 파일은 별도로 내용을 확인한다. 실패 단계가 남긴 출력의 처리 방식은 환경별 관찰 결과로 기록한다.
+## 리뷰 범위 확인
 
-## 실습 2. MCP 설정 수정 후 재연결
+Graphite나 git-town 스택에서 인자 없는 `/code-review`는 현재 브랜치만 검토한다. 릴리스 노트가 안내하는 전체 스택과 미커밋 변경 포함 예시는 다음과 같다.
 
-1. 테스트 MCP 서버의 주소를 연습 프로필에서만 틀리게 설정해 연결 실패를 확인한다.
-2. 주소를 복원한 시각을 남기고 해당 MCP 도구를 다시 사용해 본다.
-3. 연결이 재시도된 시각과 간단한 읽기 호출 결과를 기록한다. 절전 복귀도 확인하려면 같은 로컬 서버로 별도 실행을 남긴다.
+```text
+/code-review
+/code-review origin/main...HEAD plus uncommitted changes
+```
 
-## 다음 실습
+각 실행에서 검토한 브랜치와 범위를 기록한다. 전체 스택을 검토할 때 미커밋 변경도 포함할지 실험 시작 전에 정한다.
 
-[[tech/devtools/claude-code-release-analysis/04-learning/02-deep-dive|심화 실습]]에서 승인 출처, 요청 모델, runner 상태를 확인한다.
+## REVIEW.md 평가
 
-[[tech/devtools/claude-code-release-analysis/README|Claude Code v2.1.345 릴리스 분석]]
+1. 유료 플랜에서 `/eval-builder` 베타가 제공되면 같은 과거 PR 세트에 기존 `REVIEW.md`와 수정본을 각각 적용한다. 베타를 사용할 수 없으면 고정된 diff에서 `/code-review`로 두 규칙을 비교한다.
+2. 각 finding을 사람이 사전에 기록한 기대 항목과 대조한다. 기대 finding의 누락과 불필요한 finding을 따로 센다.
+3. 보안 및 `REVIEW.md` 라벨을 기록한다. `Important` 라벨은 제거됐으며 라벨 없는 finding은 중요 항목으로 취급한다.
+
+| PR과 diff | REVIEW.md 버전 | 기대 finding 누락 | 불필요한 finding | 라벨 및 판단 근거 |
+|---|---|---|---|---|
+| PR 번호와 base/head SHA | 기존 또는 수정 | 건수와 해당 항목 | 건수와 해당 항목 | 분류와 파일 위치 |
+
+규칙별로 어떤 finding이 추가되거나 사라졌는지 설명할 수 있으면 실습을 마친다.
 
 ## Sources
 
-- [Claude Code v2.1.345 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- [Claude Code v2.1.347 공식 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
