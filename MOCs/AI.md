@@ -171,6 +171,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/ai-workflow-skill/README|Ask HN: Is AI "Skill" Irrelevant? (https://news.ycombinator.com/item?id=5079650…]]
 - [[tech/ai/unlabeled-prompt-optimization/README|Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Traje…]]
 - [[tech/ai/causal-skill-attribution/README|Agentic Skill Attribution via Causal Graph Discovery (https://arxiv.org/abs/261…]]
+- [[tech/ai/reusable-partial-order-skills/README|Learning Reusable Partial-Order Skills from Agent Traces (https://arxiv.org/abs…]]
 
 ## Claude And Prompting
 
