@@ -1,33 +1,28 @@
 ---
-date: 2026-12-11
+date: 2026-12-15
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Projects
+# Projects · 팀에서 적용하기
 
-| 프로젝트 | 산출물 | 완료 기준 |
+[[tech/devtools/claude-code-release-analysis/README|릴리스 분석]]
+
+| 프로젝트 | 적용 방법 | 완료 기준 |
 |---|---|---|
-| 중단 가능한 문서 인덱싱 workflow | 연습 저장소의 폴더별 요약과 중단·재개 기록 | 완료 agent가 재실행되지 않았음을 확인한다. 중단 단계의 출력과 재개 후 diff를 대조한다. |
-| Enterprise 업데이트 승인 비교표 | Bash, WebFetch, hook 출처별 관찰 표와 로그인 점검 기록 | 테스트 계정의 로그인 성공 여부와 예상·실제 승인 결과를 비교한다. 차이가 나는 행에 적용 규칙의 출처를 남긴다. |
-| Provider별 모델 확인표 | 선택 모델, 요청 모델, 리전, context window, 비용 기록 | 각 테스트 요청을 모델 선택 결과와 대조한다. Gateway가 있으면 재개 전후 모델 ID를 기록한다. |
-| Self-hosted runner 업데이트 검증 | 등록·probe·종료·push 타임라인과 테스트 원격 브랜치의 commit ID | 등록 지연과 느린 push 중에도 설정한 유예 안에서 runner 상태를 판별하고 push 결과를 확인한다. 새 세션 디스크와 Git wrapper 호환성을 점검한다. |
+| 팀 `REVIEW.md` 평가 세트 | 과거 PR의 diff를 고정하고 기대 finding과 허용할 패턴을 기록한다. 기존 규칙과 수정 규칙을 같은 PR 세트로 평가한다. | PR별 누락·불필요한 finding과 보안·`REVIEW.md` 라벨의 변화를 기록했다. |
+| v2.1.347 CI·기업 환경 검증 | Staging에서 실제 `CLAUDE_CONFIG_DIR`, Bash 규칙, 사내 CA, gateway, runner 조합을 재현하고 이전 버전과 비교한다. | 기대 지침이 로딩되고 CI가 승인 입력 없이 완료된다. TLS 연결과 중첩 런타임 버전을 확인했다. Gateway에서는 `400` 처리 이후 및 `/clear` 이후 상태를 기록했다. |
+| Runner·OpenTelemetry 대시보드 보정 | Runner의 `GET /healthz`에서 `connected`, `last_error`를 수집한다. Linux의 low-memory 로그와 `/metrics` 지표를 함께 본다. `claude_code.llm_request`의 모델 및 응답 ID 매핑을 갱신한다. | 연결 해제와 메모리 부족을 구분하고, 모델명의 `[1m]` 제거와 실패 요청의 ID 부재를 처리한다. 성공 요청은 메시지 ID로 연결된다. |
 
-## 결과 기록 양식
+## 업그레이드 검증 기록
 
-```text
-Claude Code 버전 / 클라이언트 / provider:
-재현 조건:
-예상 결과:
-실제 결과와 근거(로그, 파일 diff, commit ID):
-후속 확인 항목:
-```
+| 실행 경로와 버전 | 입력·설정 | 업그레이드 전 관찰 | v2.1.347 관찰 | 판정과 근거 |
+|---|---|---|---|---|
+| 예시 · Agent SDK 앱 | 테스트 저장소에서 shell 구문이 있는 읽기 전용 명령 | 실제 종료 상태 기록 | 앱 권한 적용 후 실제 종료 상태 기록 | 기대 출력과 비교 |
 
-실행 순서는 [[tech/devtools/claude-code-release-analysis/04-learning/01-getting-started|시작하기]]와 [[tech/devtools/claude-code-release-analysis/04-learning/02-deep-dive|심화 실습]]을 참고한다.
-
-[[tech/devtools/claude-code-release-analysis/README|Claude Code v2.1.345 릴리스 분석]]
+Self-hosted runner에서 파일 기반 secret rotation을 사용하는 경우 테스트 secret을 교체한 뒤 runner가 재시작 없이 새 값을 읽는지 확인한다. `--nested-model-access`와 서버 관리 설정을 함께 쓰면 세션에서 시작한 구버전 Claude Code가 거부되므로 중첩 런타임 버전도 기록한다.
 
 ## Sources
 
-- [Claude Code v2.1.345 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- [Claude Code v2.1.347 공식 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)

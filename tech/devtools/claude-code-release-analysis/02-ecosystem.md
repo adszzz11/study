@@ -1,22 +1,31 @@
 ---
-date: 2026-12-11
+date: 2026-12-15
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Ecosystem
+# Ecosystem과 실행 경로 비교
 
-| 비교 대상 | v2.1.345에서 확인되는 변화 | 선택·검증 기준 |
+[[tech/devtools/claude-code-release-analysis/README|릴리스 분석]]
+
+| 선택지 | 적합한 작업 | v2.1.347에서 확인할 조건 |
 |---|---|---|
-| CLI ↔ VS Code | CLI는 `/workflows` 재개와 지원 terminal의 fullscreen Shift-click 선택을 제공한다. VS Code는 최근 terminal 명령과 출력, 열린 탭을 읽는 도구를 추가했다. | 중단된 multi-agent 작업 복구는 CLI에서, 편집기 상태 공유는 VS Code 도구 권한에서 검증한다. |
-| Bedrock ↔ Vertex AI ↔ Foundry | 세 provider의 모델 선택 오류를 수정했다. Bedrock·Vertex는 리전·`[1m]` 경고와 이전 모델 버전 표시를 제공한다. Vertex의 Workforce Identity와 Foundry의 Entra ID 로그인은 Enterprise 관리 조직에 적용된다. | 계정에서 선택 가능한 모델, 리전과 context 설정, 조직의 로그인 경로를 확인한다. |
-| Web cloud session ↔ Remote Control | Cloud에서 동일 모델의 `/autocompact` 설정 저장과 일부 예약 실행의 일시적 시작 오류 재시도가 개선됐다. Remote Control은 지원 세션의 모델 메뉴에 Fast mode 전환을 추가했다. 양쪽 모두 대부분의 새 세션에서 실행 중인 subagent에 메시지를 보낼 수 있다. | 모델별 설정 유지와 예약 유형을 비교한다. Remote Control의 subagent 메시지는 v2.1.339 이상, Fast mode 전환은 v2.1.340 이상이 필요하다. |
-| 기존 runner 배포 ↔ 업데이트 후 배포 | 등록 중 `/healthz` 무응답, 느린 push 중 세션 유지, hook 디렉터리 실패 시 시작 중단이 운영에 영향을 준다. | Probe 허용 시간, 종료 유예, 세션 디스크 수명, Git wrapper의 인자 호환성을 실제 배포 구성에서 확인한다. |
-| Claude Code ↔ GitHub Copilot | 수집 자료에서 GitHub 메뉴는 Copilot을 AI coding agent로 소개한다. | 기능 동등성·가격·성능은 별도 공식 자료와 동일 조건의 실측이 필요하다. |
+| `/code-review` + `/eval-builder` | 현재 변경 검토, 과거 PR을 이용한 팀 규칙 평가 | 평가 기능은 유료 플랜 베타다. Graphite·git-town에서 현재 브랜치와 전체 스택 범위를 구분한다. |
+| 대화형 CLI·VS Code·Claude Desktop | 승인 입력, 세션 재개와 fork, VS Code의 저장 전 파일 참조 | VS Code와 background session의 계정·조직 변경 확인은 순차 배포된다. API key 또는 Console 계정 사용자도 `/desktop`과 `claude --desktop`을 쓸 수 있다. `/desktop`은 세션 복사 전에 확인을 받는다. |
+| `claude -p`·Agent SDK·GitHub Actions | 비대화형 실행, 앱이나 CI에 통합 | `claude -p`는 승인 입력이 필요한 작업을 거부할 수 있으며 MCP 제공 skill 베타 범위 밖이다. SDK와 Actions에서는 shell 구문이 포함된 읽기 전용 Bash 명령에도 권한이 필요하다. |
+| Claude Code on the web·self-hosted runner | 조직 공유 cloud 환경, runner 운영, 결과 파일 일괄 다운로드 | Team·Enterprise Owner는 개인 cloud 환경을 끌 수 있다. Runner 운영 시 연결 상태와 중첩 런타임 버전을 확인한다. |
+| GitHub Copilot coding agent | 별도 검토 가능한 coding agent 후보 | 릴리스 페이지의 탐색 메뉴에는 작업·프로젝트·자동화용으로 소개된다. 기능 동등성과 성능은 동일한 테스트 조건에서 별도로 확인해야 한다. |
 
-[[tech/devtools/claude-code-release-analysis/README|Claude Code v2.1.345 릴리스 분석]]
+PR 규칙 튜닝은 고정된 diff와 기대 finding으로 시작한다. CI 전환 여부는 같은 읽기 전용 작업을 대화형 클라이언트와 CI에서 각각 실행해 승인 요구와 종료 상태를 비교해 판단한다.
+
+## 기술 스택 요약
+
+- 개발 환경은 Claude Code CLI, VS Code, Claude Desktop, Claude Code on the web을 포함한다.
+- 자동화는 `claude -p`, Agent SDK, Claude Code GitHub Actions와 self-hosted runner를 사용한다.
+- 기업 환경은 Bedrock·Vertex·Foundry, custom gateway, 관리형 IdP, MCP 서버와 연동한다.
+- 운영 관측은 OpenTelemetry HTTP exporter와 runner의 `/healthz`, `/metrics`를 활용한다.
 
 ## Sources
 
-- [Claude Code v2.1.345 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.345)
+- [Claude Code v2.1.347 공식 릴리스 노트](https://github.com/anthropics/claude-code/releases/tag/v2.1.347)
