@@ -137,6 +137,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/codex-rust-alpha-release/README|rust-v0.180.0-alpha.1 (https://github.com/openai/codex/releases/tag/rust-v0.180…]]
 - [[tech/devtools/liquibase-database-migrations/README|Liquibase]]
 - [[tech/devtools/codex-rust-release-178/README|rust-v0.178.0 (https://github.com/openai/codex/releases/tag/rust-v0.178.0)]]
+- [[tech/devtools/claude-code-release-2-1-348/README|v2.1.348 (https://github.com/anthropics/claude-code/releases/tag/v2.1.348)]]
 
 ## Bridge Notes
 
