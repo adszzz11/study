@@ -136,6 +136,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/agent-sdk-probe-recovery/README|security-guidance: keep a working Agent SDK install when its check is… (https:/…]]
 - [[tech/devtools/codex-rust-alpha-release/README|rust-v0.180.0-alpha.1 (https://github.com/openai/codex/releases/tag/rust-v0.180…]]
 - [[tech/devtools/liquibase-database-migrations/README|Liquibase]]
+- [[tech/devtools/codex-rust-release-178/README|rust-v0.178.0 (https://github.com/openai/codex/releases/tag/rust-v0.178.0)]]
 
 ## Bridge Notes
 
