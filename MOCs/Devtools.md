@@ -135,6 +135,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/claude-code-release-2-1-346/README|v2.1.346 (https://github.com/anthropics/claude-code/releases/tag/v2.1.346)]]
 - [[tech/devtools/agent-sdk-probe-recovery/README|security-guidance: keep a working Agent SDK install when its check is… (https:/…]]
 - [[tech/devtools/codex-rust-alpha-release/README|rust-v0.180.0-alpha.1 (https://github.com/openai/codex/releases/tag/rust-v0.180…]]
+- [[tech/devtools/liquibase-database-migrations/README|Liquibase]]
 
 ## Bridge Notes
 
