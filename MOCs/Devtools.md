@@ -139,6 +139,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/codex-rust-release-178/README|rust-v0.178.0 (https://github.com/openai/codex/releases/tag/rust-v0.178.0)]]
 - [[tech/devtools/claude-code-release-2-1-348/README|v2.1.348 (https://github.com/anthropics/claude-code/releases/tag/v2.1.348)]]
 - [[tech/devtools/mcp-tunnel-setup/README|Remove preview wording from MCP tunnels README and setup command (#7361) (https…]]
+- [[tech/devtools/claude-code-reliability-release/README|v2.1.351 (https://github.com/anthropics/claude-code/releases/tag/v2.1.351)]]
 
 ## Bridge Notes
 
