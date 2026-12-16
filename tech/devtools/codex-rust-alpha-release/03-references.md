@@ -1,5 +1,5 @@
 ---
-date: 2026-12-15
+date: 2026-12-17
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,25 +7,18 @@ status: draft
 
 # References
 
-## 원문에서 확인할 항목
-
-| 항목 | dossier에 기록된 상태 |
+| 출처 | 확인할 항목 |
 |---|---|
-| 릴리스 제목 및 태그 | `Release 0.180.0-alpha.1`, `rust-v0.180.0-alpha.1` |
-| 태그 기록 | `imac-oai`, `14 Dec 19:24` (연도와 시간대 미확인) |
-| 커밋 표시 | `ce30899` (축약 ID) |
-| `Compare` | 로딩 오류, 상세 변경 내역 미확인 |
-| `Assets` | 표시 수치 2, 목록 로딩 오류 |
+| GitHub 릴리스 원문 | 제목, 태그, 커밋 표시, 게시자, 표시 시각, Pre-release 배지 |
+| 태그에 해당하는 Git 소스 | 전체 커밋 SHA, 기준 태그와의 파일·커밋 diff |
+| 릴리스 자산 목록 | 파일명, 패키지 형식, OS·CPU, checksum·서명 제공 여부 |
 
-## 후속 확인
+수집본에서 릴리스 본문은 `Release 0.180.0-alpha.2` 한 줄이다. 비교 영역과 자산 목록에는 로딩 오류가 표시되며 `Assets 196`과 `55 commits to main since this release` 표시는 남아 있다.
 
-- 태그가 가리키는 전체 커밋 ID와 비교할 기준 태그를 기록한다.
-- `Compare`를 확인할 수 있으면 비교의 양쪽 ref와 방향을 함께 기록한다.
-- `Assets` 목록을 확인할 수 있으면 각 파일의 이름과 유형을 기록하고, 플랫폼·checksum·서명 정보는 제공 여부부터 확인한다.
-- 후속 관측값에는 확인 시점과 근거 URL을 남겨 dossier의 관측값과 대조할 수 있게 한다.
+다시 확인할 때는 확인 시각과 시간대, 확인한 페이지 또는 Git ref, 관측값을 함께 기록한다. `main`의 위치와 페이지 표시값은 수집 시점에 따라 달라질 수 있다.
 
 [[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.1
+- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2

@@ -1,5 +1,5 @@
 ---
-date: 2026-12-15
+date: 2026-12-17
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,25 +7,27 @@ status: draft
 
 # Cheatsheet
 
-| 확인할 것 | 값 또는 상태 |
+| 항목 | 관측값 또는 상태 |
 |---|---|
-| 저장소 / 태그 | `openai/codex` / `rust-v0.180.0-alpha.1` |
-| 제목 / 축약 커밋 ID | `Release 0.180.0-alpha.1` / `ce30899` |
-| 태그 기록 | `imac-oai`, `14 Dec 19:24` (연도와 시간대 미확인) |
-| 변경 상세 | `Compare` 로딩 오류, 기준 태그와 diff 필요 |
-| 배포물 | `Assets 2` 표시, 목록 로딩 오류 |
+| 제목 / 태그 | `0.180.0-alpha.2` / `rust-v0.180.0-alpha.2` |
+| 커밋 단축 ID | `19289ab` |
+| 게시자 / 시각 | `github-actions` / `16 Dec 04:53` (시간대 미확인) |
+| 공개 상태 | `Pre-release` |
+| 본문 / 비교 | `Release 0.180.0-alpha.2` / 로딩 오류 |
+| 자산 | `Assets 196` / 목록 로딩 오류 |
+| 수집 당시 `main`과의 관계 | `55 commits to main since this release` |
 
 ## 검증 체크리스트
 
-- [ ] **소스** · 전체 커밋 ID를 확인하고 화면의 축약 ID와 대조한다.
-- [ ] **변경** · 기준 태그를 기록하고 파일 목록 → 관련 diff → 테스트 순서로 검토한다.
-- [ ] **배포** · 파일명, 유형, 플랫폼, checksum과 서명 제공 여부를 확인한다.
-- [ ] **채택** · 기존 검증 버전과 같은 입력·설정·작업으로 실행 결과를 비교한다.
+- [ ] **소스** · 전체 SHA를 확보해 페이지의 단축 ID와 대조한다.
+- [ ] **변경** · 이번 변경은 이전 태그 → `alpha.2`, 이후 변경은 `alpha.2` → 지정한 `main` SHA로 비교한다.
+- [ ] **설치** · OS·CPU, 파일명, 패키지 형식, checksum과 서명 제공 여부를 확인한다.
+- [ ] **도입** · 기존 버전과 같은 입력·환경에서 종료 코드와 출력을 비교한다.
 
-검증에 필요한 Git 명령과 입력은 [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Deep Dive]]에서 확인한다.
+[[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Git 비교 실습]]
 
 [[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.1
+- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
