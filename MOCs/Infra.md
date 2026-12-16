@@ -39,6 +39,7 @@ status: active
 - [[tech/infra/search-site-ownership-verification/README|검색 서비스의 사이트 소유권 인증]]
 - [[tech/infra/fleetlayer-multi-machine-agents/README|Show HN: Fleetlayer – Framework for running many AI agents on multiple machines…]]
 - [[tech/infra/wp-rocket-cve-analysis/README|WordPress Plugin WP Rocket CVE-2026-125812: Exploits in the Wild, Dissected (ht…]]
+- [[tech/infra/verifiable-oci-agent-skills/README|Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged…]]
 
 ## Bridge Notes
 
