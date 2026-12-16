@@ -174,6 +174,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/reusable-partial-order-skills/README|Learning Reusable Partial-Order Skills from Agent Traces (https://arxiv.org/abs…]]
 - [[tech/ai/toolvisor-speculative-execution/README|ToolVisor: Interface Virtualization for Speculative Tool Execution by AI Agents…]]
 - [[tech/ai/nubank-mcp-banking/README|Brazil's Nubank will provide an MCP server for AI agents (https://nu-mcp.nubank…]]
+- [[tech/ai/skillrefiner-offline-skill-refinement/README|SkillRefiner: Offline Skill Refinement from Historical Agent Traces (https://ar…]]
 
 ## Claude And Prompting
 
