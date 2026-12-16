@@ -1,5 +1,5 @@
 ---
-date: 2026-12-15
+date: 2026-12-17
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,37 +7,46 @@ status: draft
 
 # Projects
 
-## 릴리스 인벤토리 레코드
+## 릴리스 인벤토리
 
-아래 레코드를 시작점으로 삼고, 나중에 검증한 전체 커밋 ID와 개별 배포물 메타데이터에 확인 시각 및 근거를 덧붙인다.
+태그를 키로 삼아 게시 정보와 배포 자산의 확인 상태를 기록한다. 개별 파일을 검증할 때 파일명, checksum 또는 서명 확인 결과, 출처, 확인 시각을 추가한다.
 
 ```yaml
 repository: openai/codex
-tag: rust-v0.180.0-alpha.1
-release_title: Release 0.180.0-alpha.1
-commit_short: ce30899
+tag: rust-v0.180.0-alpha.2
+release_title: 0.180.0-alpha.2
+commit_short: 19289ab
 commit_full: null
-tag_record_account: imac-oai
-tag_time_display: "14 Dec 19:24"
-tag_time_year: null
-tag_time_zone: null
-assets_count_display: 2
+publisher: github-actions
+published_display: "16 Dec 04:53"
+published_timezone: null
+prerelease: true
+assets_count_display: 196
 assets_list_status: loading_error
 compare_status: loading_error
-change_count: null
 ```
 
-완료 기준은 릴리스 식별과 목록 로딩 상태를 재확인할 수 있고, 후속 관측값을 같은 레코드에 추가할 수 있는 것이다. `null`은 아직 확인하지 못한 값이다.
+`null`은 수집본에서 확인하지 못한 값이다.
 
-## alpha 채택 검증
+## 회귀 평가표
 
-1. 팀 검증 버전과 검증 가능한 alpha 배포물 또는 빌드 입력을 확보한다. 실행에 사용한 버전, 커밋 또는 배포물 식별 정보를 기록한다.
-2. 동일한 저장소 스냅샷, 설정과 대표 작업을 사용해 격리 환경에서 각각 실행한다. 코드 변경 작업이라면 두 실행 모두 같은 초기 상태에서 시작한다.
-3. 실행 성공 여부, 생성된 변경, 테스트 결과, 오류를 비교한다. 예를 들어 필수 작업과 기존 테스트가 모두 통과하고 배포를 막는 회귀가 없어야 한다는 기준을 실행 전에 정한다.
-4. 기준 충족 여부와 미검증 항목을 검토해 CI나 팀 배포에 반영할지 판단한다.
+이전 태그와 `alpha.2`의 diff 및 실행 자산을 확보한 뒤 같은 저장소 스냅샷, OS·CPU, 설정과 입력으로 각각 실행한다. 다음 표에 버전, 입력, 종료 코드와 출력 차이를 남긴다.
+
+| 실행 버전 | 입력·설정 | 종료 코드 | 출력 요약 | 출력 차이 |
+|---|---|---|---|---|
+| 이전 태그 | 평가 입력 기록 | 미실행 | 미실행 | 기준 |
+| `rust-v0.180.0-alpha.2` | 동일 입력·설정 | 미실행 | 미실행 | 비교 대기 |
+
+## 사전 릴리스 도입 기록
+
+- [ ] 평가 목적, 대상 환경, 필요한 동작과 통과 기준을 적는다.
+- [ ] 사용할 파일과 무결성 정보의 출처 및 검증 결과를 남긴다.
+- [ ] 같은 입력으로 얻은 결과를 기준 버전과 비교하고 도입 여부를 기록한다.
+
+수집본을 기준으로 한 초기 판단은 보류다. 설치 파일과 검증 정보, 필요한 동작의 테스트 결과를 확보하면 판단 근거를 갱신한다.
 
 [[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.1
+- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
