@@ -147,6 +147,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/liquid-glass-material-expressive/README|Liquid Glass와 Material 3 Expressive 비교]]
 - [[tech/devtools/calm-design-craft/README|Calm Design & Craft]]
 - [[tech/devtools/deepseek-harness-plugins/README|Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows…]]
+- [[tech/devtools/claude-code-release-2-1-353/README|v2.1.353 (https://github.com/anthropics/claude-code/releases/tag/v2.1.353)]]
 
 ## Bridge Notes
 
