@@ -31,6 +31,7 @@ status: active
 - [[tech/data/sqlite-local-history/README|SQLite를 이용한 로컬 기록 저장]]
 - [[tech/data/crm-agent-performance-dashboard/README|CRM 및 에이전트 성과 대시보드]]
 - [[tech/data/sqlite-fts5-search-90b57f7d/README|https://www.sqlite.org/fts5.html]]
+- [[tech/data/firm-size-statistics-visualization/README|공개 통계의 기업 규모별 시각화]]
 
 ## Bridge Notes
 
