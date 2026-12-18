@@ -178,6 +178,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/personal-agent-protocol/README|personal agent protocol]]
 - [[tech/ai/agent-prompt-cache-frames/README|Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory an…]]
 - [[tech/ai/video-4d06c2bd8c21/README|2027 UI/UX 트렌드 미리보기]]
+- [[tech/ai/video-6a2142e756a8/README|Claude Skills로 소상공인용 AI 회계 패키지 출시 검토 자료 만들기]]
 
 ## Claude And Prompting
 
