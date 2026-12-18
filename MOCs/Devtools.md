@@ -144,6 +144,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/codex-179-release/README|rust-v0.179.0 (https://github.com/openai/codex/releases/tag/rust-v0.179.0)]]
 - [[tech/devtools/claude-code-release-2-1-352/README|v2.1.352 (https://github.com/anthropics/claude-code/releases/tag/v2.1.352)]]
 - [[tech/devtools/jellykit-technical-analysis/README|Jellykit]]
+- [[tech/devtools/liquid-glass-material-expressive/README|Liquid Glass와 Material 3 Expressive 비교]]
 
 ## Bridge Notes
 
