@@ -181,6 +181,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/video-6a2142e756a8/README|Claude Skills로 소상공인용 AI 회계 패키지 출시 검토 자료 만들기]]
 - [[tech/ai/generative-ui-analysis/README|Generative UI]]
 - [[tech/ai/agentic-ux/README|Agentic UX]]
+- [[tech/ai/claude-skills-upload/README|Claude Skills 업로드]]
 
 ## Claude And Prompting
 
