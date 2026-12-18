@@ -177,6 +177,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/skillrefiner-offline-skill-refinement/README|SkillRefiner: Offline Skill Refinement from Historical Agent Traces (https://ar…]]
 - [[tech/ai/personal-agent-protocol/README|personal agent protocol]]
 - [[tech/ai/agent-prompt-cache-frames/README|Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory an…]]
+- [[tech/ai/video-4d06c2bd8c21/README|2027 UI/UX 트렌드 미리보기]]
 
 ## Claude And Prompting
 
