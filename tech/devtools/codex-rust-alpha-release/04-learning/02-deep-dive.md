@@ -1,5 +1,5 @@
 ---
-date: 2026-12-17
+date: 2026-12-19
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,48 +7,26 @@ status: draft
 
 # Deep Dive
 
-## 비교 방향 고르기
+## 주장에 필요한 증거
 
-| 범위 | 답할 질문 | 필요 입력 |
+| 확인할 주장 | 필요한 증거 | 수집본으로 기록할 수 있는 내용 |
 |---|---|---|
-| 이전 태그 → `alpha.2` | 이번 릴리스에 어떤 변경이 들어갔는가? | 확인한 이전 태그와 `alpha.2`의 전체 SHA |
-| `alpha.2` → `main`의 특정 커밋 | 이 릴리스 이후 어떤 변경이 들어갔는가? | `alpha.2`의 전체 SHA와 검토할 `main`의 전체 SHA |
+| 기능이나 동작이 달라졌다 | 비교 기준 태그와 대상의 전체 SHA, diff 또는 상세 릴리스 노트 | 대상 태그와 짧은 SHA |
+| 대상 환경에 설치하고 실행할 수 있다 | 자산 목록, 대상 OS·CPU용 파일과 공식 설치 자료, 해당 환경의 실행 결과 | 표시된 자산 수와 목록 오류 |
+| 배포 파일이 대상 소스에서 빌드됐다 | 파일별 식별 정보, 전체 소스 SHA와 파일을 연결하는 빌드 기록 또는 provenance | 짧은 SHA와 자산 수 |
+| 기존 workflow와 호환된다 | 두 버전의 동일 작업 결과와 설정 처리 기록 | 평가 대상 버전 |
 
-`55 commits to main since this release`는 수집 당시 두 번째 방향에 해당한다. 같은 비교를 재현하려면 당시 `main`의 정확한 커밋이 필요하다.
+## 검증 실습
 
-## 로컬 소스에서 비교 실습
+1. 현재 사용 버전과 alpha가 가리키는 전체 SHA를 확보한다. 비교 범위를 두 리비전 사이로 고정하고 관련 변경을 읽는다.
+2. 공식 배포 경로에서 파일명, 형식, 지원 OS·CPU를 확인한다. checksum이나 서명이 제공되면 공식 지침에 따라 검증 결과를 남긴다.
+3. 동일한 초기 파일과 설정을 복제한 격리 디렉터리에서 각 버전에 같은 대표 작업을 준다. 도구 버전, 종료 상태, 생성·수정 파일, 기존 설정을 읽을 때의 동작을 기록한다.
+4. 확인한 환경과 작업을 명시하고 결과를 판정한다. 실행 기록이 없는 환경은 미평가로 둔다.
 
-필요한 태그와 커밋을 확보한 `openai/codex` 체크아웃에서 Bash로 실행한다. 첫 번째 인수에는 확인한 이전 태그를, 두 번째 인수에는 검토 목적의 `main` 전체 SHA를 입력한다.
+이번 자료로 채울 수 있는 값은 평가 대상과 검증 항목이다. diff, 배포 파일 확인, 실제 실행 결과는 별도 증거로 연결한다.
 
-```bash
-inspect_release() (
-  set -e
-  previous_tag="${1:?이전 태그를 지정하세요}"
-  main_sha="${2:?main의 전체 SHA를 지정하세요}"
-  previous=$(git rev-parse --verify "refs/tags/${previous_tag}^{commit}")
-  alpha=$(git rev-parse --verify 'refs/tags/rust-v0.180.0-alpha.2^{commit}')
-  main=$(git rev-parse --verify "${main_sha}^{commit}")
-
-  case "$alpha" in
-    19289ab*) ;;
-    *) printf '릴리스 페이지와 태그의 커밋 표시가 다릅니다.\n' >&2
-       exit 1
-       ;;
-  esac
-
-  printf 'Previous: %s\nAlpha: %s\nMain: %s\n' "$previous" "$alpha" "$main"
-  printf '\nPrevious → Alpha\n'
-  git diff --name-status "$previous" "$alpha"
-  printf '\nAlpha → Main\n'
-  git diff --name-status "$alpha" "$main"
-)
-# inspect_release '<이전 태그>' '<main 전체 SHA>'
-```
-
-변경 목록에서 코드·테스트·설정 경로를 고른다. `git diff <시작 SHA> <끝 SHA> -- <경로>`로 변경 내용을 읽고, 관찰할 동작과 재현 입력을 기록한다. 실행 결과는 검증 가능한 배포물이나 소스 빌드를 확보한 뒤 같은 환경에서 확인한다.
-
-[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
+- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)

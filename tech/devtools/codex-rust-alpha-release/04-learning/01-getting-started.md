@@ -1,5 +1,5 @@
 ---
-date: 2026-12-17
+date: 2026-12-19
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,33 +7,40 @@ status: draft
 
 # 시작하기
 
-## 릴리스 식별표 작성
+## 1. 표시 문자열 분해하기
 
-| 필드 | 기록할 값 |
-|---|---|
-| 저장소 | `openai/codex` |
-| 제목 / 태그 | `0.180.0-alpha.2` / `rust-v0.180.0-alpha.2` |
-| 커밋 단축 ID / 전체 SHA | `19289ab` / 미확인 |
-| 게시자 | `github-actions` |
-| 게시 시각 표기 / 시간대 | `16 Dec 04:53` / 미확인 |
-| 공개 상태 | `Pre-release` |
-| 자산 집계 / 목록 상태 | `196` / 로딩 오류 |
-| 태그 비교 | 로딩 오류 |
+| 문자열 | 의미 | 화면에서 확인할 위치 |
+|---|---|---|
+| `rust-` | 릴리스 계열 접두사 | 태그 |
+| `v0.180.0` | `v` 접두사를 붙인 기본 버전 | 태그 |
+| `alpha.9` | alpha 사전 릴리스 표기 | 태그와 본문 |
+| `32720cb` | 짧은 commit SHA | 태그 옆 |
 
-## 설치 전 확인표 만들기
+태그 `rust-v0.180.0-alpha.9`와 본문 `Release 0.180.0-alpha.9`를 나란히 적어 동일한 버전 `0.180.0-alpha.9`를 가리키는지 확인한다.
 
-1. 평가할 OS와 CPU 아키텍처를 정한다. 예를 들어 macOS와 arm64를 고를 수 있다. 이는 실습 환경의 예시다.
-2. 자산 목록을 열 수 있을 때 대상 환경으로 배포된 파일과 함께 제공된 검증 정보를 찾는다.
-3. 아래 표의 미확인 항목을 출처 URL과 확인 시각으로 뒷받침한다.
+## 2. 관측값 기록하기
 
-| 대상 OS·CPU | 자산 파일명 | 패키지 형식 | checksum | 서명 |
-|---|---|---|---|---|
-| 실습 환경 입력 | 미확인 | 미확인 | 제공 여부 미확인 | 제공 여부 미확인 |
+```yaml
+repository: openai/codex
+tag: rust-v0.180.0-alpha.9
+short_commit_sha: "32720cb"
+displayed_time: "18 Dec 22:34"
+displayed_asset_count: 2
+asset_list_status: load_error
+comparison_status: load_error
+comparison_message: "No results found"
+```
 
-완료 기준은 다른 사람이 식별표로 같은 릴리스를 찾고, 설치 판단에 필요한 미확인 항목을 이어서 조사할 수 있는 것이다.
+수집 텍스트에 태그가 여러 번 나오면 동일 저장소의 동일 태그를 한 릴리스로 집계한다. 자산 수는 화면의 `2`를 유지하고 목록에서 얻어야 하는 파일명은 미확인으로 둔다.
 
-[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
+## 3. 결과 점검하기
+
+- [ ] 동일 태그가 반복된 fixture의 릴리스 수가 1이다.
+- [ ] 자산 수와 목록 상태를 각각 조회할 수 있다.
+- [ ] 시각의 연도와 시간대 필드를 추정으로 채우지 않았다.
+
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
+- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)

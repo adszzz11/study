@@ -1,5 +1,5 @@
 ---
-date: 2026-12-17
+date: 2026-12-19
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -9,44 +9,31 @@ status: draft
 
 ## 릴리스 인벤토리
 
-태그를 키로 삼아 게시 정보와 배포 자산의 확인 상태를 기록한다. 개별 파일을 검증할 때 파일명, checksum 또는 서명 확인 결과, 출처, 확인 시각을 추가한다.
+릴리스 레코드의 키는 저장소와 태그의 조합으로 두고, 짧은 SHA, 화면 시각 원문, 표시된 자산 수, 자산 목록 상태를 기록한다. 같은 태그가 한 수집본에 반복될 때 한 건으로 집계한다. 이후 수집에서 SHA가 달라지면 관측값을 보존하고 변경 여부를 확인한다.
 
-```yaml
-repository: openai/codex
-tag: rust-v0.180.0-alpha.2
-release_title: 0.180.0-alpha.2
-commit_short: 19289ab
-commit_full: null
-publisher: github-actions
-published_display: "16 Dec 04:53"
-published_timezone: null
-prerelease: true
-assets_count_display: 196
-assets_list_status: loading_error
-compare_status: loading_error
-```
+| fixture 조건 | 기대 결과 |
+|---|---|
+| 같은 저장소와 태그가 여러 위치에 등장 | 릴리스 1건 |
+| `Assets 2`와 목록 로딩 오류가 함께 등장 | 표시된 수 `2`, 목록 상태 `load_error`, 파일명 미확인 |
+| `No results found`와 비교 UI 오류가 함께 등장 | 메시지 원문 보존, 비교 상태 `load_error` |
+| 시각이 `18 Dec 22:34`로만 표시 | 시각 원문 보존, 연도와 시간대 미확인 |
 
-`null`은 수집본에서 확인하지 못한 값이다.
+## 팀 CLI 평가표
 
-## 회귀 평가표
+평가 대상은 `openai/codex`의 `rust-v0.180.0-alpha.9`다. 기준 버전에는 팀이 현재 사용하는 버전을 기록한다. 공식 설치 자료와 환경에 맞는 배포 파일을 확보한 다음, 동일한 초기 상태의 격리 디렉터리에서 팀의 대표 작업을 두 버전으로 각각 수행한다.
 
-이전 태그와 `alpha.2`의 diff 및 실행 자산을 확보한 뒤 같은 저장소 스냅샷, OS·CPU, 설정과 입력으로 각각 실행한다. 다음 표에 버전, 입력, 종료 코드와 출력 차이를 남긴다.
+| 항목 | 평가표에 남길 값 |
+|---|---|
+| 실행 환경 | OS·CPU, 실제 실행 버전, 테스트 저장소 리비전 |
+| 대표 작업 | 예를 들어 팀이 반복하는 작은 코드 수정과 기존 테스트 실행 |
+| 설정 처리 | 같은 기존 설정을 읽을 때의 동작, 경고 또는 오류 |
+| 실행 결과 | 종료 상태와 생성·수정 파일 |
+| 판정 | 작업별 통과·실패·미실행과 근거 기록의 위치 |
 
-| 실행 버전 | 입력·설정 | 종료 코드 | 출력 요약 | 출력 차이 |
-|---|---|---|---|---|
-| 이전 태그 | 평가 입력 기록 | 미실행 | 미실행 | 기준 |
-| `rust-v0.180.0-alpha.2` | 동일 입력·설정 | 미실행 | 미실행 | 비교 대기 |
+이번 수집본에서는 평가 대상과 확인할 항목을 채울 수 있다. 각 실행 결과는 평가 기록을 얻은 뒤 기입한다.
 
-## 사전 릴리스 도입 기록
-
-- [ ] 평가 목적, 대상 환경, 필요한 동작과 통과 기준을 적는다.
-- [ ] 사용할 파일과 무결성 정보의 출처 및 검증 결과를 남긴다.
-- [ ] 같은 입력으로 얻은 결과를 기준 버전과 비교하고 도입 여부를 기록한다.
-
-수집본을 기준으로 한 초기 판단은 보류다. 설치 파일과 검증 정보, 필요한 동작의 테스트 결과를 확보하면 판단 근거를 갱신한다.
-
-[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석 홈]]
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2
+- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)
