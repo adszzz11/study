@@ -33,6 +33,7 @@ status: active
 - [[tech/data/sqlite-fts5-search-90b57f7d/README|https://www.sqlite.org/fts5.html]]
 - [[tech/data/firm-size-statistics-visualization/README|공개 통계의 기업 규모별 시각화]]
 - [[tech/data/chart-data-provenance/README|차트 수치의 출처 추적]]
+- [[tech/data/unverified-metric-display/README|출처를 확인할 수 없는 수치의 표시]]
 
 ## Bridge Notes
 
