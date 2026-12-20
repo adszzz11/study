@@ -1,30 +1,24 @@
 ---
-date: 2026-12-19
+date: 2026-12-21
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# References
+# 참고 자료
 
-## 릴리스 페이지에서 옮겨 적을 값
+[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석]]
 
-| 항목 | 수집본 원문 |
-|---|---|
-| 저장소 | `openai/codex` |
-| 태그 | `rust-v0.180.0-alpha.9` |
-| 짧은 commit SHA | `32720cb` |
-| 릴리스 본문 | `Release 0.180.0-alpha.9` |
-| 태그 지정 주체 표시 | `codex-cli-alpha-release tagged this` |
-| 화면 시각 | `18 Dec 22:34` |
-| 자산 수 표시 | `Assets 2` |
+| 확인 항목 | 수집본에서 보이는 위치와 값 | 추가 확인 자료 |
+| --- | --- | --- |
+| 표시 버전과 태그 | 릴리스 헤더의 `0.180.0-alpha.12`, `rust-v0.180.0-alpha.12` | 태그를 해석한 전체 커밋 SHA |
+| 게시 정보 | 헤더의 `github-actions`, `Pre-release`, `20 Dec 22:30` | 연도와 시간대가 포함된 타임스탬프 |
+| 변경 사항 | 변경 설명 본문이 수집본에서 보이지 않음 | 릴리스 본문과 직전 태그에서 대상 태그까지의 비교 내역 |
+| 배포 파일 | `Assets 196` 표시와 자산 목록 로딩 오류 | 실제 자산 목록과 제공된 무결성 검증 자료 |
+| 후속 변경 | `1 commit to main since this release` | 수집 시점 `main`의 전체 SHA와 비교 내역 |
 
-화면 시각에는 연도와 시간대가 생략돼 있다. 릴리스 시각이 필요하면 시간대가 포함된 릴리스 메타데이터를 별도로 확인한다. GitHub 하단 저작권 표기는 사이트 푸터의 값이다.
-
-비교 영역의 `No results found`는 로딩 오류와 함께 관측됐다. 자산 목록도 로딩에 실패했다. 이 두 영역은 데이터 확인에 실패한 상태로 기록한다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+원문을 다시 열어 값을 보완할 때는 확인 시각과 함께 기록한다. 특히 `main`은 이동하는 브랜치이므로 비교에 사용한 전체 SHA를 남긴다.
 
 ## Sources
 
-- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)
+- [openai/codex GitHub Release — rust-v0.180.0-alpha.12](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12)

@@ -1,47 +1,46 @@
 ---
-date: 2026-12-19
+date: 2026-12-21
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Codex Rust `v0.180.0-alpha.9` 릴리스와 검증 범위
+# Codex Rust 0.180.0-alpha.12 릴리스 분석
 
-> **한 줄 정의**: `rust-v0.180.0-alpha.9`는 GitHub의 `openai/codex` 저장소에 표시된 Rust 계열 alpha 릴리스 태그로, 짧은 commit SHA `32720cb`와 릴리스 본문 `Release 0.180.0-alpha.9`가 함께 표시된다.
+> **한 줄 정의**: `rust-v0.180.0-alpha.12`는 `openai/codex`에서 짧은 커밋 식별자 `a1dc8be`와 함께 표시된 `0.180.0-alpha.12` Pre-release다.
 
 ## Overview
 
-- 저장소, 태그, 짧은 SHA를 함께 기록하면 팀이 평가할 리비전을 지목할 수 있다.
-- 수집된 릴리스 본문은 버전 한 줄이다. 변경점과 호환성을 평가할 세부 정보는 미확인이다.
-- 화면에는 `Assets 2`가 표시되지만 목록 로딩 오류로 파일명, 지원 플랫폼, 설치 방법을 확인할 수 없었다.
-- 도입 판단에는 배포 파일 확인과 기존 workflow의 호환성 검증이 필요하다.
+- `github-actions`가 게시한 것으로 표시되며, 수집본의 게시 시각은 `20 Dec 22:30`이다. 연도와 시간대는 미확인이다.
+- 수집본에는 `Assets 196`과 자산 목록 로딩 오류가 함께 표시된다. 플랫폼별 파일, 설치 방식, 체크섬은 확인하지 못했다.
+- 수집본에서 기능 변경, 버그 수정, 런타임 구성을 확인할 수 없다. 태그와 짧은 커밋 식별자는 평가 대상을 기록하는 데 쓸 수 있다.
 
 ## Learning Path
 
-- [ ] [[tech/devtools/codex-rust-alpha-release/01-overview|Overview]] — 태그, commit, 배포 자산이 각각 무엇을 식별하는지 확인한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/02-ecosystem|Ecosystem]] — 현재 버전 유지와 alpha 평가에 필요한 근거를 비교한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/03-references|References]] — 릴리스 페이지에서 수집한 값과 누락된 값을 확인한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/01-getting-started|시작하기]] — 태그를 분해하고 관측값을 레코드로 옮긴다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Deep Dive]] — 변경, 설치, 호환성 주장에 필요한 증거를 정리한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/05-projects|Projects]] — 릴리스 인벤토리와 팀 CLI 평가표를 설계한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/cheatsheet|Cheatsheet]] — 식별값과 판정 기준을 다시 확인한다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/01-overview|Overview]] — 릴리스 식별 정보와 자료의 범위 파악
+- [ ] [[tech/devtools/codex-rust-alpha-release/02-ecosystem|Ecosystem]] — 평가 후보와 비교 기준선 선택
+- [ ] [[tech/devtools/codex-rust-alpha-release/03-references|References]] — 공식 출처와 추가 확인 항목 정리
+- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/01-getting-started|시작하기]] — 릴리스 기록 작성과 설치 자산 확인 준비
+- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Deep Dive]] — 변경 구간과 런타임 비교 범위 구분
+- [ ] [[tech/devtools/codex-rust-alpha-release/05-projects|Projects]] — 채택 점검표와 회귀 평가안 작성
+- [ ] [[tech/devtools/codex-rust-alpha-release/cheatsheet|Cheatsheet]] — 릴리스 식별 값과 검증 순서 빠르게 확인
 
 ## When To Use
 
-- 팀의 릴리스 인벤토리나 평가 계획에 조사 대상 버전을 기록할 때
-- 비교 UI와 asset 목록을 일부만 수집한 경우에도 관측값을 유지해야 할 때
+- 특정 Codex Rust Pre-release를 평가 후보로 등록할 때
+- 검증된 버전과 비교할 환경, 입력, 판정 기준을 정할 때
 
 ## When Not To Use
 
-- 이 자료만으로 설치 명령, 지원 OS·CPU 또는 배포 파일을 확정해야 할 때
-- 이전 버전 대비 개선, breaking change 또는 운영 환경 호환성을 판정해야 할 때
+- 지원 플랫폼이나 설치 명령을 바로 확정해야 할 때
+- 수정된 버그, 기능 변경, 운영 환경 업그레이드 효과를 판단해야 할 때
 
 ## Related Notes
 
 - [[MOCs/Index]]
 - [[MOCs/Devtools]]
-- [[tech/devtools/openai-codex-agent/README|OpenAI Codex 에이전트]]
+- [[tech/devtools/openai-codex-agent/README|OpenAI Codex]]
 
 ## Sources
 
-- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)
+- [openai/codex GitHub Release — rust-v0.180.0-alpha.12](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12)

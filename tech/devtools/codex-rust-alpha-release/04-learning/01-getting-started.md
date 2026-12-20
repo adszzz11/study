@@ -1,5 +1,5 @@
 ---
-date: 2026-12-19
+date: 2026-12-21
 tags: [tech]
 type: tech-tool-study
 status: draft
@@ -7,40 +7,28 @@ status: draft
 
 # 시작하기
 
-## 1. 표시 문자열 분해하기
+[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석]]
 
-| 문자열 | 의미 | 화면에서 확인할 위치 |
-|---|---|---|
-| `rust-` | 릴리스 계열 접두사 | 태그 |
-| `v0.180.0` | `v` 접두사를 붙인 기본 버전 | 태그 |
-| `alpha.9` | alpha 사전 릴리스 표기 | 태그와 본문 |
-| `32720cb` | 짧은 commit SHA | 태그 옆 |
+1. 대상 태그와 표시 버전, 게시 상태를 각각 기록한다.
+2. 게시 시각은 원문을 남기고 연도와 시간대는 미확인으로 기록한다.
+3. 자산 목록을 확보하면 OS·CPU에 맞는 파일과 패키지 형식, 공식 설치 방법을 식별한다.
+4. 체크섬 또는 서명 등 게시자가 제공한 무결성 자료를 확인한다. 설치 후 실행 파일이 보고한 버전과 평가 대상 버전을 대조한다.
 
-태그 `rust-v0.180.0-alpha.9`와 본문 `Release 0.180.0-alpha.9`를 나란히 적어 동일한 버전 `0.180.0-alpha.9`를 가리키는지 확인한다.
-
-## 2. 관측값 기록하기
-
-```yaml
-repository: openai/codex
-tag: rust-v0.180.0-alpha.9
-short_commit_sha: "32720cb"
-displayed_time: "18 Dec 22:34"
-displayed_asset_count: 2
-asset_list_status: load_error
-comparison_status: load_error
-comparison_message: "No results found"
+```text
+Repository      openai/codex
+Release tag     rust-v0.180.0-alpha.12
+Display version 0.180.0-alpha.12
+Commit (short)  a1dc8be
+Publisher       github-actions
+Release status  Pre-release
+Published label 20 Dec 22:30
+Year/timezone   미확인
+Assets label    196
+Assets list     로딩 오류
 ```
 
-수집 텍스트에 태그가 여러 번 나오면 동일 저장소의 동일 태그를 한 릴리스로 집계한다. 자산 수는 화면의 `2`를 유지하고 목록에서 얻어야 하는 파일명은 미확인으로 둔다.
-
-## 3. 결과 점검하기
-
-- [ ] 동일 태그가 반복된 fixture의 릴리스 수가 1이다.
-- [ ] 자산 수와 목록 상태를 각각 조회할 수 있다.
-- [ ] 시각의 연도와 시간대 필드를 추정으로 채우지 않았다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+실습 결과물은 위 식별 기록과 대상 OS·CPU, 자산 파일명, 패키지 형식, 무결성 확인 결과, 실행 파일 버전을 적을 수 있는 체크리스트다. 현재 자료로 채울 수 있는 범위는 릴리스 식별과 자산 영역의 표시 상태까지다.
 
 ## Sources
 
-- [openai/codex · rust-v0.180.0-alpha.9](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9)
+- [openai/codex GitHub Release — rust-v0.180.0-alpha.12](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12)
