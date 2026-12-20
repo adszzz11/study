@@ -183,6 +183,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/agentic-ux/README|Agentic UX]]
 - [[tech/ai/claude-skills-upload/README|Claude Skills 업로드]]
 - [[tech/ai/package-specific-agent-skills/README|acumen: optimizing package-specific agentic skills (https://arxiv.org/abs/2612.…]]
+- [[tech/ai/moral-deskilling/README|Moral Deskilling: How AI Weakens the People Who Decide (https://smarterarticles…]]
 
 ## Claude And Prompting
 
