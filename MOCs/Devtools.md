@@ -151,6 +151,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/claude-code-model-migration/README|v2.1.354 (https://github.com/anthropics/claude-code/releases/tag/v2.1.354)]]
 - [[tech/devtools/codex-cli-alpha-release/README|rust-v0.180.0-alpha.20 (https://github.com/openai/codex/releases/tag/rust-v0.18…]]
 - [[tech/devtools/orwell-writing-principles/README|조지오웰글쓰기원칙]]
+- [[tech/devtools/asd-ste-100/README|ASD-STE-100]]
 
 ## Bridge Notes
 
