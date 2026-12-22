@@ -152,6 +152,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/codex-cli-alpha-release/README|rust-v0.180.0-alpha.20 (https://github.com/openai/codex/releases/tag/rust-v0.18…]]
 - [[tech/devtools/orwell-writing-principles/README|조지오웰글쓰기원칙]]
 - [[tech/devtools/asd-ste-100/README|ASD-STE-100]]
+- [[tech/devtools/office-skill-output-validation/README|Update docx, pptx, xlsx, and pdf skills (#2217) (https://github.com/anthropics/…]]
 
 ## Bridge Notes
 
