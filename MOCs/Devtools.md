@@ -153,6 +153,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/orwell-writing-principles/README|조지오웰글쓰기원칙]]
 - [[tech/devtools/asd-ste-100/README|ASD-STE-100]]
 - [[tech/devtools/office-skill-output-validation/README|Update docx, pptx, xlsx, and pdf skills (#2217) (https://github.com/anthropics/…]]
+- [[tech/devtools/coding-agent-refusal-routing/README|Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusal…]]
 
 ## Bridge Notes
 
