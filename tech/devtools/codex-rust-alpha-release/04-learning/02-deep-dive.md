@@ -1,30 +1,35 @@
 ---
-date: 2026-12-21
+date: 2026-12-23
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 심화 실습
+# Deep Dive — 자산 목록과 버전 비교 검증
 
-[[tech/devtools/codex-rust-alpha-release/README|릴리스 분석]]
+## 자산 조회 실패 재현
 
-## 두 변경 구간 그리기
+시작하기의 YAML을 입력으로 사용한다. 목록 로딩 실패를 빈 배열 `[]`로 저장하는 경우와 `null`로 저장하는 경우를 비교한다. 빈 배열을 쓰면 집계기가 조회 실패를 실제 파일 0개로 해석할 수 있다. 조회에 성공해 파일이 없을 때 빈 배열을 사용하고, 이번 사례에는 `unavailable`과 `null`을 함께 기록한다.
 
-```text
-직전 릴리스 태그 ── A ──► rust-v0.180.0-alpha.12 ── B ──► 수집 시점의 main
-A  이번 릴리스까지 들어온 변경을 조사할 구간
-B  릴리스 뒤 main에 들어온 변경을 조사할 구간
+## 버전 비교 입력
+
+```yaml
+base_tag: null
+target_tag: rust-v0.181.0-alpha.3
+comparison_status: unavailable
+diff: null
+changed_file_count: null
+compatibility_verdict: null
 ```
 
-1. 직전 릴리스 태그와 이 태그가 가리키는 전체 SHA를 확보하면 A의 커밋 목록과 파일 diff를 검토한다.
-2. 수집 시점의 `main` SHA를 확보할 수 있으면 이 태그와 비교해 B를 재구성한다. 수집본의 `1 commit` 표시는 B에 해당한다.
-3. 파일 diff에서 런타임 관련 변경이 보이면 해당 코드와 테스트를 함께 검토한다. crate, CLI 실행 경로, 모델 연결, sandbox 관련 변경 여부는 태그의 `rust-` 접두사만으로 판단할 수 없다.
+| 조건 | 기대 결과 |
+|---|---|
+| 자산 수 2개 표시, 목록 로딩 실패 | `reported_asset_count: 2` 유지, 목록은 `null` |
+| 기준 태그 미확인, 비교 로딩 실패 | 대상 태그 유지, diff와 변경 파일 수는 `null` |
+| 후속 조회에서 기준 태그와 diff 확보 | 변경 파일 수 기록 가능, 호환 판정은 대표 작업의 실행 결과가 나올 때까지 보류 |
 
-## 동작 차이 기록
-
-동일한 테스트 저장소 상태, 입력, 설정에서 두 버전을 실행한다. 버전별 수정 파일과 diff, 실행 시간, 종료 상태를 기록한다. 재현 가능한 동작 차이가 나오면 A의 변경 목록과 대조할 가설을 세운다. 원인 커밋을 특정하려면 별도의 재현과 검증이 필요하다.
+[[tech/devtools/codex-rust-alpha-release/README|릴리스와 검증 범위]]
 
 ## Sources
 
-- [openai/codex GitHub Release — rust-v0.180.0-alpha.12](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.12)
+- [GitHub Release · openai/codex · rust-v0.181.0-alpha.3](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3)
