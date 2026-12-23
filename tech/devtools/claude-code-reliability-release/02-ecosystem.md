@@ -1,22 +1,22 @@
 ---
-date: 2026-12-17
+date: 2026-12-24
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Ecosystem 비교
+# Ecosystem
 
-| 비교 대상 | 수집본에서 확인되는 정보 | 비교 방법 |
+| 비교 대상 | 수집 자료에서 확인되는 내용 | 판단에 필요한 자료 |
 | --- | --- | --- |
-| Claude Code `v2.1.351` | 버그 수정과 신뢰성 개선을 명시했다. | 현재 팀 버전과 같은 입력으로 실행하고 장애 재현 횟수, 작업 완료 횟수, 재시도 횟수를 비교한다. |
-| 팀에서 사용 중인 Claude Code | 팀의 버전 번호와 이전 버전 대비 diff는 제공되지 않았다. | 실제 실행 버전을 기록해 대조군으로 삼고 저장소 리비전, 입력, 설정을 고정한다. |
-| GitHub Copilot | GitHub 탐색 메뉴에서 작업, 프로젝트, 자동화에 쓰이는 AI coding agent로 소개된다. | 제품 후보로 검토할 경우 같은 작업의 완료 기준을 정의하고 별도 자료로 기능과 가격을 확인한다. 수집본에는 기능, 가격, 신뢰성의 우열을 판단할 데이터가 없다. |
+| Claude Code v2.1.357 | 버그 수정과 신뢰성 개선으로 요약된 릴리스 | 대표 작업의 결과물과 기존 실패의 재현 빈도 |
+| 현재 사용 중인 Claude Code 버전 유지 | 이전 버전의 변경 내역과 측정값은 수집 자료에 없다. | 팀이 기록한 성공률, 실패 증상, 재시도 횟수 |
+| GitHub Copilot AI coding agent | GitHub 메뉴에서 작업, 프로젝트, 자동화용 코딩 에이전트로 소개된다. | 제품 전환을 검토할 때 필요한 기능, 비용, 권한, 동일 작업에서의 신뢰성 자료 |
 
-업그레이드 검증은 팀에서 이미 쓰는 Claude Code를 기준으로 진행한다. Copilot 도입 여부를 검토할 때는 사용 환경, 작업 완료 기준, 비용을 별도로 확인한다.
+업데이트 판단에서는 현재 버전을 기준선으로 사용한다. 제품 전환을 검토할 경우에는 두 제품에서 공통으로 수행할 수 있는 작업과 결과물의 통과 기준부터 정한다. 릴리스 페이지는 Copilot을 대안으로 식별할 근거를 제공하며, 제품 간 성능이나 비용의 순위를 매길 자료는 제공하지 않는다.
 
-[[tech/devtools/claude-code-reliability-release/README|Claude Code v2.1.351 릴리스 분석]]
+[[tech/devtools/claude-code-reliability-release/README|릴리스 분석으로 돌아가기]]
 
 ## Sources
 
-- https://github.com/anthropics/claude-code/releases/tag/v2.1.351
+- [Claude Code v2.1.357 GitHub Release](https://github.com/anthropics/claude-code/releases/tag/v2.1.357)
