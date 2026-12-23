@@ -1,39 +1,41 @@
 ---
-date: 2026-12-13
+date: 2026-12-24
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 시작하기
+# 시작하기 — 리뷰 옵션 비교
 
-## 릴리스 식별자 기록
+## 준비
 
-| 구분 | 값 |
-|---|---|
-| 표시 버전 | `0.177.4` |
-| Git 태그 | `rust-v0.177.4` |
-| 화면에 표시된 짧은 commit SHA | `50c90d2` |
-| 비교 시작 태그 | `rust-v0.177.3` |
-
-## 로컬 clone에서 대조
-
-두 태그가 있는 `openai/codex` clone에서 실행한다. `^{commit}`은 태그가 가리키는 commit을 확인하는 Git revision 표기다.
+외부 공개가 가능한 작은 로컬 Git 저장소에서 검토할 변경을 준비한다. 먼저 설치 버전과 옵션의 지원 값을 확인한다.
 
 ```sh
-git rev-parse --verify 'rust-v0.177.3^{commit}'
-git rev-parse --verify 'rust-v0.177.4^{commit}'
+codex --version
+codex review --help
+codex exec --help
+git status --short
+git diff HEAD --
 ```
 
-- [ ] 두 명령이 전체 SHA를 반환했는지 확인한다.
-- [ ] `.4`의 전체 SHA가 수집본의 `50c90d2`로 시작하는지 확인한다.
-- [ ] 태그가 빠져 있으면 공식 저장소가 설정된 remote를 확인하고 필요한 태그를 가져온 뒤 다시 실행한다.
+## 같은 변경을 네 번 검토하기
 
-다음 실습에서 두 태그의 변경을 조사한다. [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|Deep Dive]]
+1. `codex review --uncommitted`로 기준 리뷰를 실행한다. 설치된 도움말에서 이 옵션을 확인하고, 실습 중 diff를 고정한다.
+2. 같은 리뷰를 세 번 더 실행하며 회차마다 `--effort`, `--verbosity`, `--reasoning-summary` 중 하나에만 도움말에서 확인한 값을 지정한다.
+3. 응답 길이와 형식을 기록한 뒤, 각 지적이 diff에서 재현되는지 대조한다. 같은 문제를 문장만 달리 지적한 경우 한 건으로 센다.
 
-[[tech/devtools/codex-rust-release/README|릴리스 분석으로 돌아가기]]
+| 회차 | 바꾼 설정 | 출력 기록 | 소스 대조 |
+| --- | --- | --- | --- |
+| 기준 | 기본값 | 길이, 요약 표시 | 확인된 지적의 파일과 위치 |
+| 추론 수준 | `--effort` | 길이, 요약 표시 | 새로 확인된 지적 |
+| 출력 상세도 | `--verbosity` | 길이, 항목별 상세도 | 유지되거나 달라진 지적 |
+| 추론 요약 | `--reasoning-summary` | 요약 표시와 형태 | 유지되거나 달라진 지적 |
+
+한 번의 실행에서는 관찰한 차이만 기록한다. 경향을 판단할 때는 회차를 반복하고 여러 실행에서 공통으로 나타나는 변화를 살핀다.
+
+[[tech/devtools/codex-rust-release/README|학습 경로]] · [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|심화 실습]]
 
 ## Sources
 
-- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
-- [git-rev-parse](https://git-scm.com/docs/git-rev-parse)
+- [Codex Rust v0.180.0 릴리스 노트](https://github.com/openai/codex/releases/tag/rust-v0.180.0)

@@ -1,52 +1,49 @@
 ---
-date: 2026-12-13
+date: 2026-12-24
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# OpenAI Codex rust-v0.177.4 릴리스 분석
+# Codex Rust v0.180.0의 실행 제어와 세션 안정성
 
-> **한 줄 정의**: `rust-v0.177.4`는 `openai/codex`의 `0.177.4` 릴리스 태그이며, GitHub Releases 수집본에 짧은 commit SHA `50c90d2`와 직전 버전 대비 비교 범위가 표시됐다.
+> **한 줄 정의**: Codex Rust v0.180.0은 로컬 실행 옵션을 확장하고, 장기 MCP 작업의 진행 상황을 표시하며, 세션 복구와 Linux sandbox의 안정성을 개선한 릴리스다.
 
 ## Overview
 
-| 항목 | 수집본에서 확인한 내용 |
-|---|---|
-| 릴리스 | `0.177.4` · `rust-v0.177.4` · `50c90d2` |
-| 게시 | GitHub Releases에서 `github-actions` 명의로 게시. 화면 표시는 `12 Dec 21:59`이며 시간대는 미확인 |
-| 변경 추적 | `rust-v0.177.3...rust-v0.177.4` 비교 범위가 표시됨. 개별 변경 사항과 사용자 영향은 미확인 |
-| 배포 | `Assets 196`이 표시됐고 목록에 로딩 오류가 발생함. 플랫폼별 설치 조건은 미확인 |
-
-`Latest`와 `223 commits to main since this release`는 수집 시점의 표시다. 223은 릴리스 이후 `main`의 진행 상태를 나타낸다. 업그레이드 영향은 두 릴리스 태그 사이의 변경과 대상 환경에서의 실습 결과로 판단한다.
+- **Rust CLI·TUI** — 실행별 reasoning 설정과 출력 제어가 늘었다. TUI에서는 턴이 진행 중이어도 세션을 시작하거나 스레드를 재개할 수 있다.
+- **MCP·app-server** — 장기 도구 작업을 완료까지 추적한다. TUI와 `codex exec`에 진행 상황을 표시하며, app-server 클라이언트의 업데이트 수신 방식도 문서화됐다.
+- **Managed policy·Linux sandbox** — 조건을 충족하는 `workspace-write` 세션의 기본 reviewer가 바뀌었다. Linux에서는 여러 경로 표현과 동시 실행에서도 파일 접근 제약을 유지하도록 수정했다.
+- **세션 기록·관측성** — pre-turn compaction이 새 입력을 고려한다. Cloud 재연결과 `/export`의 기록 처리도 개선됐으며, OpenTelemetry 설정 예제와 회전형 TUI 진단 로그가 추가됐다.
 
 ## Learning Path
 
-- [ ] [[tech/devtools/codex-rust-release/README|릴리스 요약]]에서 확인된 메타데이터를 읽는다.
-- [ ] [[tech/devtools/codex-rust-release/01-overview|Overview]]에서 릴리스 식별 정보와 변경 근거의 범위를 파악한다.
-- [ ] [[tech/devtools/codex-rust-release/02-ecosystem|Ecosystem]]에서 버전 유지, 채택, 개발 브랜치 추적을 비교한다.
-- [ ] [[tech/devtools/codex-rust-release/03-references|References]]에서 원문과 비교 링크를 찾는다.
-- [ ] [[tech/devtools/codex-rust-release/04-learning/01-getting-started|시작하기]]에서 태그와 전체 SHA를 대조한다.
-- [ ] [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|Deep Dive]]에서 commit, 파일 차이, asset을 조사한다.
-- [ ] [[tech/devtools/codex-rust-release/05-projects|Projects]]에서 회귀 검증과 배포 기록을 실습한다.
-- [ ] [[tech/devtools/codex-rust-release/cheatsheet|Cheatsheet]]로 주요 명령과 확인 항목을 복습한다.
+- [ ] [[tech/devtools/codex-rust-release/README|학습 경로]] — 이번 릴리스로 확인할 운영 흐름을 고른다.
+- [ ] [[tech/devtools/codex-rust-release/01-overview|Overview]] — 실행 제어, 승인, sandbox, 세션 상태의 역할을 파악한다.
+- [ ] [[tech/devtools/codex-rust-release/02-ecosystem|Ecosystem]] — CLI, TUI, app-server, Cloud 중 실습 경로를 고른다.
+- [ ] [[tech/devtools/codex-rust-release/03-references|References]] — 릴리스 요약과 변경 근거를 대조한다.
+- [ ] [[tech/devtools/codex-rust-release/04-learning/01-getting-started|시작하기]] — 동일한 diff에서 리뷰 옵션을 하나씩 바꿔 본다.
+- [ ] [[tech/devtools/codex-rust-release/04-learning/02-deep-dive|Deep Dive]] — 장기 MCP 작업의 진행과 세션 복구를 확인한다.
+- [ ] [[tech/devtools/codex-rust-release/05-projects|Projects]] — 실습을 팀의 실행 기준과 업그레이드 점검에 적용한다.
+- [ ] [[tech/devtools/codex-rust-release/cheatsheet|Cheatsheet]] — 옵션의 적용 범위와 검증 항목을 빠르게 찾아본다.
 
 ## When To Use
 
-- Codex `0.177.4`의 검증 대상과 배포 기록을 태그와 commit SHA로 고정할 때
-- `0.177.3`에서 업그레이드를 검토하며 Git 비교와 회귀 검증의 출발점을 잡을 때
+- 반복 작업과 코드 리뷰에서 작업별 CLI 실행 조건을 명시할 때
+- MCP 작업의 진행을 사용자에게 보여 주고 최종 결과까지 확인할 때
+- 업그레이드 후 Cloud 재연결, 대화 내보내기, Linux sandbox의 동작을 점검할 때
 
 ## When Not To Use
 
-- 상세 변경이나 특정 버그의 수정 여부를 확정해야 할 때에는 commit과 diff를 확인한다.
-- 특정 OS와 CPU architecture의 설치 가능 여부를 결정해야 할 때에는 실제 asset과 검증 자료를 확인한다.
+- Codex 전체의 설치나 초기 설정이 목적이라면 아래 Codex 개요부터 읽는다.
+- 경쟁 도구 선정, 시작 시간 개선 폭 측정, MCP 재시도나 전달 보장 설계에는 별도 자료와 검증이 필요하다.
 
 ## Related Notes
 
 - [[MOCs/Index]]
 - [[MOCs/Devtools]]
-- [[tech/ai/codex/README|OpenAI Codex]]
+- [[tech/devtools/openai-codex-agent/README|OpenAI Codex 개요]]
 
 ## Sources
 
-- [Release 0.177.4 · openai/codex · GitHub](https://github.com/openai/codex/releases/tag/rust-v0.177.4)
+- [Codex Rust v0.180.0 릴리스 노트](https://github.com/openai/codex/releases/tag/rust-v0.180.0)
