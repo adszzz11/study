@@ -186,6 +186,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/moral-deskilling/README|Moral Deskilling: How AI Weakens the People Who Decide (https://smarterarticles…]]
 - [[tech/ai/agent-skill-leaderboard-coup/README|4k malicious agent skills on skills.sh deliver a Windows infostealer (https://r…]]
 - [[tech/ai/agentic-xray-phase-retrieval/README|Language-model agents trained on expert analyses reconstruct coherent X-ray dif…]]
+- [[tech/ai/microagent-diffusion-mri/README|MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion M…]]
 
 ## Claude And Prompting
 
