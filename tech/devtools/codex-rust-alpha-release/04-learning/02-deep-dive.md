@@ -1,35 +1,57 @@
 ---
-date: 2026-12-23
+date: 2026-12-25
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Deep Dive — 자산 목록과 버전 비교 검증
+# Deep Dive · 태그에서 전체 Commit SHA까지
 
-## 자산 조회 실패 재현
+## 로컬 참조 확인
 
-시작하기의 YAML을 입력으로 사용한다. 목록 로딩 실패를 빈 배열 `[]`로 저장하는 경우와 `null`로 저장하는 경우를 비교한다. 빈 배열을 쓰면 집계기가 조회 실패를 실제 파일 0개로 해석할 수 있다. 조회에 성공해 파일이 없을 때 빈 배열을 사용하고, 이번 사례에는 `unavailable`과 `null`을 함께 기록한다.
+대상 태그가 있는 `openai/codex` 로컬 저장소에서 Bash로 실행한다. 아래 명령은 작업 트리를 전환하지 않는다.
 
-## 버전 비교 입력
-
-```yaml
-base_tag: null
-target_tag: rust-v0.181.0-alpha.3
-comparison_status: unavailable
-diff: null
-changed_file_count: null
-compatibility_verdict: null
+```bash
+tag=rust-v0.181.0-alpha.20
+ref="refs/tags/$tag"
+if sha=$(git rev-parse --verify "$ref^{commit}"); then
+  printf 'Commit SHA: %s\n' "$sha"
+  case "$sha" in
+    11dcfa8*) git show --no-patch --format=fuller "$sha"
+              git log -1 --oneline "$sha" ;;
+    *) printf '%s\n' '축약 SHA 불일치. 저장소와 태그를 재확인하세요.' >&2 ;;
+  esac
+else
+  printf '%s\n' '로컬 태그 또는 커밋을 찾을 수 없습니다.' >&2
+fi
 ```
 
-| 조건 | 기대 결과 |
-|---|---|
-| 자산 수 2개 표시, 목록 로딩 실패 | `reported_asset_count: 2` 유지, 목록은 `null` |
-| 기준 태그 미확인, 비교 로딩 실패 | 대상 태그 유지, diff와 변경 파일 수는 `null` |
-| 후속 조회에서 기준 태그와 diff 확보 | 변경 파일 수 기록 가능, 호환 판정은 대표 작업의 실행 결과가 나올 때까지 보류 |
+`refs/tags/`는 같은 이름의 브랜치와 태그를 구별한다. Annotated Tag는 자체 객체를 가지므로 `^{commit}`으로 최종 커밋까지 따라간다. `git show`의 AuthorDate와 CommitDate는 릴리스 공개 시각과 별개다.
 
-[[tech/devtools/codex-rust-alpha-release/README|릴리스와 검증 범위]]
+## 결과 해석
+
+| 결과 | 다음 조치 |
+|---|---|
+| 전체 SHA가 `11dcfa8`로 시작 | 전체 값을 기록하고 원격의 전체 SHA와 대조 |
+| 다른 접두사 | 저장소와 태그 출처를 확인할 때까지 비교 중단 |
+| 참조 해석 실패 | 현재 저장소와 로컬 태그 유무 확인 |
+
+원격 읽기가 가능하면 아래 명령으로 로컬 참조를 바꾸지 않고 확인한다.
+
+```bash
+git ls-remote --tags https://github.com/openai/codex.git 'refs/tags/rust-v0.181.0-alpha.20' 'refs/tags/rust-v0.181.0-alpha.20^{}'
+```
+
+`^{}` 행이 있으면 해당 행의 값을 로컬 커밋과 비교한다. Lightweight Tag가 커밋을 직접 가리키면 태그 행의 값을 쓴다. 출력이 비어 있거나 조회에 실패하면 원격 일치는 미확인이다.
+
+## 소스 확인 후 남는 질문
+
+같은 커밋에서도 빌드 도구와 옵션에 따라 파일이 달라질 수 있다. 배포 파일은 이름, OS, CPU 아키텍처, 게시된 Checksum과 서명을 별도로 조사한다. 이 사례에서는 실제 파일 목록을 확보하지 못했으므로 설치 명령은 제시하지 않는다.
+
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- [GitHub Release · openai/codex · rust-v0.181.0-alpha.3](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3)
+- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
+- https://git-scm.com/docs/git-rev-parse
+- https://git-scm.com/docs/git-ls-remote

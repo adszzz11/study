@@ -1,23 +1,53 @@
 ---
-date: 2026-12-23
+date: 2026-12-25
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Cheatsheet — 프리릴리스 검증
+# Cheatsheet · Codex Rust Alpha 릴리스 확인
 
-| 확인 항목 | 기록하거나 확보할 값 |
+| 바로 찾을 값 | 내용 |
 |---|---|
-| 릴리스 식별 | `openai/codex` · `rust-v0.181.0-alpha.3` |
-| 소스 연결 | `a1b1b55`는 표시된 짧은 커밋 식별자. 전체 해시는 별도로 확인. |
-| 태깅 기록 | `codex-cli-alpha-release` · `22 Dec 22:56`. 날짜·시간 정규화 전 연도와 시간대 확보. |
-| 자산 수와 목록 | 표시 수 `2`, 목록 `unavailable`. 파일명, 플랫폼, 체크섬은 목록 확보 후 확인. |
-| 버전 차이 | 기준 태그, 대상 태그, diff 확보. 비교 실패 시 변경 건수는 `null`. |
-| CLI 채택 | 설치 정보와 실행 환경을 기록하고 기준·대상 버전에 같은 검증 절차 적용. |
+| 저장소 | `openai/codex` |
+| 태그 | `rust-v0.181.0-alpha.20` |
+| 버전 | `0.181.0-alpha.20` |
+| 기대하는 SHA 접두사 | `11dcfa8` |
+| Release Notes | `Release 0.181.0-alpha.20` |
 
-[[tech/devtools/codex-rust-alpha-release/README|릴리스와 검증 범위]]
+## 로컬 조회
+
+태그가 있는 Codex 저장소에서 실행한다.
+
+```bash
+ref='refs/tags/rust-v0.181.0-alpha.20^{commit}'
+git rev-parse --verify "$ref"
+git show --no-patch --format=fuller "$ref"
+git log -1 --oneline "$ref"
+```
+
+## 빠른 판단
+
+- **정렬** — 같은 기본 버전에서 `alpha.9 < alpha.20`이다. 숫자 식별자는 정수로 비교한다.
+- **재현** — 접두사가 일치하면 전체 SHA와 실행 환경을 기록한다. 불일치하면 저장소와 태그를 다시 확인한다.
+- **배포** — `Assets 2`만으로 바이너리 개수나 지원 OS를 확정할 수 없다.
+- **변경점** — 본문에 설명이 없으면 기능·성능·보안 변화는 미확인으로 둔다.
+
+## 복사용 기록 양식
+
+```text
+조회 일시와 시간대 =
+태그 / 전체 SHA =
+비교 기준 버전 =
+파일명 / OS / CPU =
+Checksum / 서명 검증 결과 =
+재현 입력 / 관찰 결과 =
+보류 사유 또는 다음 조치 =
+```
+
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- [GitHub Release · openai/codex · rust-v0.181.0-alpha.3](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3)
+- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
+- https://git-scm.com/docs/git-rev-parse
