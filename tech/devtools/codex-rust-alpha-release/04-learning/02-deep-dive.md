@@ -1,57 +1,56 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Deep Dive · 태그에서 전체 Commit SHA까지
+# Deep Dive · Verified의 검증 범위
 
-## 로컬 참조 확인
+## 서명이 가리키는 객체
 
-대상 태그가 있는 `openai/codex` 로컬 저장소에서 Bash로 실행한다. 아래 명령은 작업 트리를 전환하지 않는다.
+수집본에서 GitHub는 `cacd49c`가 GitHub.com에서 생성됐고 GitHub의 키 `B5690EEEBB952194`로 서명됐다고 표시했다. 이때 Verified 배지가 붙은 객체는 Commit이다.
 
-```bash
-tag=rust-v0.181.0-alpha.20
-ref="refs/tags/$tag"
-if sha=$(git rev-parse --verify "$ref^{commit}"); then
-  printf 'Commit SHA: %s\n' "$sha"
-  case "$sha" in
-    11dcfa8*) git show --no-patch --format=fuller "$sha"
-              git log -1 --oneline "$sha" ;;
-    *) printf '%s\n' '축약 SHA 불일치. 저장소와 태그를 재확인하세요.' >&2 ;;
-  esac
-else
-  printf '%s\n' '로컬 태그 또는 커밋을 찾을 수 없습니다.' >&2
-fi
-```
+| 확인하려는 주장 | 필요한 근거 | 수집본에서의 상태 |
+|---|---|---|
+| Commit 서명이 검증됐다 | Commit 상세의 Verified 표시 | 확인 |
+| Tag 자체가 서명됐다 | 서명된 Tag 객체와 검증 결과 | 미확인 |
+| 파일이 공개된 바이트와 일치한다 | 신뢰할 수 있는 digest와 로컬 계산값 비교 | 미확인 |
+| 이 파일이 지정한 소스에서 빌드됐다 | 파일 digest와 소스 SHA를 연결하는 검증된 Provenance | 미확인 |
+| 같은 입력으로 같은 결과를 얻는다 | 통제된 조건의 독립 재빌드 비교 | 미확인 |
+| 의존성을 점검했다 | 해당 빌드의 SBOM과 취약점 검사 결과 | 미확인 |
 
-`refs/tags/`는 같은 이름의 브랜치와 태그를 구별한다. Annotated Tag는 자체 객체를 가지므로 `^{commit}`으로 최종 커밋까지 따라간다. `git show`의 AuthorDate와 CommitDate는 릴리스 공개 시각과 별개다.
+## Tag가 가리키는 Commit 확인
 
-## 결과 해석
-
-| 결과 | 다음 조치 |
-|---|---|
-| 전체 SHA가 `11dcfa8`로 시작 | 전체 값을 기록하고 원격의 전체 SHA와 대조 |
-| 다른 접두사 | 저장소와 태그 출처를 확인할 때까지 비교 중단 |
-| 참조 해석 실패 | 현재 저장소와 로컬 태그 유무 확인 |
-
-원격 읽기가 가능하면 아래 명령으로 로컬 참조를 바꾸지 않고 확인한다.
+다음 명령은 Tag 이름을 Commit으로 해석한 결과를 조회한다. `target_commitish`에는 브랜치 이름이 들어갈 수 있으므로 전체 SHA는 Commit 응답에서 읽는다.
 
 ```bash
-git ls-remote --tags https://github.com/openai/codex.git 'refs/tags/rust-v0.181.0-alpha.20' 'refs/tags/rust-v0.181.0-alpha.20^{}'
+gh api 'repos/openai/codex/commits/rust-v0.181.0-alpha.22' \
+  --jq '{sha, verified: .commit.verification.verified,
+         reason: .commit.verification.reason}'
 ```
 
-`^{}` 행이 있으면 해당 행의 값을 로컬 커밋과 비교한다. Lightweight Tag가 커밋을 직접 가리키면 태그 행의 값을 쓴다. 출력이 비어 있거나 조회에 실패하면 원격 일치는 미확인이다.
+SHA 앞부분이 수집본과 다르면 두 결과의 조회 시각과 전체 값을 보존하고 비교를 멈춘다. 일치해도 짧은 SHA는 대조 단서로만 쓰고 이후 기록에는 전체 값을 쓴다.
 
-## 소스 확인 후 남는 질문
+## 파일을 이미 확보했다면
 
-같은 커밋에서도 빌드 도구와 옵션에 따라 파일이 달라질 수 있다. 배포 파일은 이름, OS, CPU 아키텍처, 게시된 Checksum과 서명을 별도로 조사한다. 이 사례에서는 실제 파일 목록을 확보하지 못했으므로 설치 명령은 제시하지 않는다.
+macOS에서 아래 경로를 실제 파일로 교체한다. 실행 파일을 시작하지 않고 SHA-256을 계산할 수 있다.
 
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+```bash
+shasum -a 256 ./downloaded-file
+```
+
+1. 같은 Release의 정확한 파일명과 크기를 확인한다.
+2. 신뢰한 출처의 `sha256:…` 값에서 접두어를 제외한 64자리와 계산값을 비교한다.
+3. 다르면 실행을 중단한다. 기준값이 없으면 계산값만 기록하고 무결성은 미확인으로 둔다.
+
+같은 배포 경로에서 받은 파일과 digest가 함께 바뀌면 비교만으로 이를 발견하기 어렵다. 출처 확인이 필요한 환경에서는 서명자나 빌드 주체까지 검증할 수 있는 자료를 추가로 요구한다.
+
+## API 문서
+
+- [GitHub REST API · Get a commit](https://docs.github.com/en/rest/commits/commits#get-a-commit)
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://git-scm.com/docs/git-rev-parse
-- https://git-scm.com/docs/git-ls-remote
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [GitHub · Commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)

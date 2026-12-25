@@ -1,32 +1,29 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 질문별 원문 읽기
+# 질문별 참고 자료
 
-| 확인할 질문 | 읽을 곳 | 기록할 내용 |
+| 질문 | 먼저 볼 원문 | 기록할 근거 |
 |---|---|---|
-| 어떤 버전이 공개됐나? | [GitHub Release](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20) | 태그, 축약 SHA, 계정, 본문 원문 |
-| Alpha 번호를 어떻게 비교하나? | [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html) §4, §9, §11 | Major 0, Pre-release 문법과 우선순위 |
-| 태그가 어느 커밋을 가리키나? | [git rev-parse](https://git-scm.com/docs/git-rev-parse)의 Specifying Revisions | `^{commit}`으로 얻은 전체 SHA |
-| Assets 숫자를 어떻게 읽나? | [GitHub About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) | 자동 생성 소스 아카이브와 별도 첨부 파일의 구분 |
+| 어떤 빌드인가? | [Release 화면](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22) | Tag, Pre-release 배지, 게시 계정 |
+| 정확한 게시 시각은? | [Tag별 Release JSON](https://api.github.com/repos/openai/codex/releases/tags/rust-v0.181.0-alpha.22) | `published_at` 원문과 시간대 |
+| 어떤 소스와 연결되는가? | [Commit 상세](https://github.com/openai/codex/commit/cacd49c) | 전체 SHA, 서명 상태, 부모 Commit |
+| 파일 목록을 어떻게 읽는가? | [Release Assets API](https://docs.github.com/en/rest/releases/assets#list-release-assets) | Release ID, 페이지별 파일명, 크기, digest |
+| 무엇이 달라졌는가? | [Releases 목록](https://github.com/openai/codex/releases)에서 비교 기준 선택 | 두 Tag와 해당 범위의 diff, PR, 테스트 |
 
-## 자료를 다시 확인할 때
+## 출처를 기록하는 법
 
-1. 최초 관찰값인 `11dcfa8`, `Assets 2`, 본문 한 줄을 보존한다.
-2. 다시 열었을 때는 조회 일시와 시간대를 기록한다. 태그의 표시 시각에는 연도와 시간대가 없어 노트 작성일로 보완하지 않는다.
-3. 파일 목록이 열리면 각 이름과 다운로드 대상을 기록한다. 목록을 읽지 못했다면 결과를 ‘미확인’으로 남긴다.
-
-SemVer와 GitHub 문서는 표기법과 플랫폼 동작을 설명한다. 이 빌드가 어떤 테스트를 통과했는지는 해당 빌드의 실행 기록이 있어야 확인할 수 있다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+- 이 노트의 수치와 시각은 제공된 수집본을 기준으로 한다. 링크를 다시 열어 얻은 값은 조회 시각과 함께 별도 행에 적는다.
+- SemVer와 GitHub 문서는 형식과 필드의 의미를 설명한다. 특정 빌드의 테스트 결과는 해당 실행 기록에서 확인한다.
+- 이전 버전은 공개된 Tag 목록에서 선택한다. 번호를 하나 뺀 Tag가 실제로 존재한다고 가정하지 않는다.
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://semver.org/spec/v2.0.0.html
-- https://git-scm.com/docs/git-rev-parse
-- https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)
+- [GitHub · Commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+- [Semantic Versioning 2.0.0](https://semver.org/lang/ko/)
