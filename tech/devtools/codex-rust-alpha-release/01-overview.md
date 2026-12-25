@@ -1,57 +1,59 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 릴리스에서 확인할 수 있는 것
+# Codex Alpha 빌드 식별하기
 
 ## What
 
-| 항목 | 수집 당시 GitHub 표시 |
+| 수집 항목 | GitHub 화면에 표시된 값 |
 |---|---|
-| 저장소 | `openai/codex` |
-| 버전 | `0.181.0-alpha.20` |
-| Git Tag | `rust-v0.181.0-alpha.20` |
-| 축약 Commit SHA | `11dcfa8` |
-| 릴리스 계정 | `codex-cli-alpha-release` |
-| 태그 생성 시각 | 12월 24일 22:42 (연도·시간대 미표기) |
-| Release Notes | `Release 0.181.0-alpha.20` |
-| Assets | 2개 표시, 목록 로딩 오류 |
+| Repository | `openai/codex` |
+| Tag | `rust-v0.181.0-alpha.22` |
+| Release | `0.181.0-alpha.22` · Pre-release |
+| 게시 계정 | `github-actions` |
+| 공개 시각 | 12월 25일 04:29 (연도와 시간대 미표기) |
+| Commit | `cacd49c` · Verified |
+| GPG Key ID | `B5690EEEBB952194` |
+| Assets | 196개 (목록 로딩 오류) |
+| 공개 이후 main 커밋 | 수집 시점 0개 |
 
 ## Why
 
-Alpha 빌드로 회귀를 조사할 때는 같은 기본 버전의 여러 빌드를 구별해야 한다. 예를 들어 버그 보고서에 `0.181.0`만 적으면 `alpha.20`에서 관찰한 현상이라는 정보가 사라진다. 전체 태그와 커밋을 함께 남기면 다른 사람이 같은 소스를 찾을 수 있다.
+같은 목표 버전을 향해 여러 빌드가 나올 때 “0.181을 썼다”는 기록만으로는 재현할 빌드를 고르기 어렵다. 전체 Tag를 기록하면 배포 페이지를 다시 찾을 수 있고, Commit SHA까지 기록하면 나중에 Tag가 가리키는 소스가 달라졌는지도 비교할 수 있다.
 
-초기 기능 검증이나 회귀 탐지는 Alpha의 일반적인 용도다. 이 릴리스를 발행한 구체적인 이유는 공개 설명에서 확인되지 않는다.
-
-## 버전과 소스 추적
+## 버전 읽기
 
 ```text
-rust-v  0.181.0  -alpha.20
-prefix  X.Y.Z    pre-release
+rust-v  0.181.0  -alpha.22
+접두어   버전 코어   사전 릴리스 식별자
 ```
 
-- `rust-v`는 Rust 계열을 구분하는 태그 접두사다. SemVer 비교에는 뒤의 버전 문자열을 쓴다.
-- Major `0`은 SemVer에서 초기 개발을 뜻한다. Minor는 `181`, Patch는 `0`이다.
-- `alpha`와 `20`은 점으로 나뉜 두 Pre-release 식별자다. 숫자만으로 이전 19개 빌드의 공개 여부나 프로젝트의 호환성 정책을 알 수 없다.
+- `rust-v`는 저장소의 Tag 접두어다. SemVer 형식으로 읽을 부분은 그 뒤부터다.
+- `0`, `181`, `0`은 각각 Major, Minor, Patch다. SemVer에서 Major 0은 초기 개발 단계로, 호환성을 별도로 확인해야 한다.
+- `alpha`와 `22`는 점으로 구분된 식별자다. SemVer 우선순위 예시는 `0.181.0-alpha.9 < 0.181.0-alpha.22 < 0.181.0`이다. 숫자 식별자는 정수로 비교한다.
 
-## 배포 과정의 증거
+이 예시는 정렬 규칙을 설명한다. 앞선 번호가 모두 게시됐는지, Codex가 SemVer를 공식 정책으로 채택했는지는 확인되지 않았다.
 
-| 질문 | 근거 | 남은 확인 |
-|---|---|---|
-| 어느 소스인가? | 태그와 축약 SHA | 전체 SHA로 대조 |
-| 누가 발행했는가? | 계정명 | 자동화 여부와 실행 기록 |
-| 무엇을 받는가? | Assets 개수 | 파일명, 형식, 플랫폼, 서명 |
-| 무엇이 바뀌었는가? | 버전명 한 줄 | 비교 기준과 실제 diff |
+## 배포 구조
 
-일반적인 배포 흐름은 `Commit → Build/Test → Tag → Release → Assets`로 그릴 수 있다. 계정명은 전용 배포 자동화를 시사하지만 실제 GitHub Actions 사용 여부, 테스트 조건, 실행 순서는 미확인이다. 화면 로딩 오류만으로 파일 손상 여부도 판단할 수 없다.
+```text
+openai/codex
+└─ Release (Pre-release, github-actions)
+   ├─ Tag rust-v0.181.0-alpha.22 → Commit cacd49c (Verified)
+   └─ Assets 196개
+```
+
+이 그림은 공개 객체의 연결 관계를 보여준다. 게시 계정만으로 빌드 환경, 테스트 통과 여부, Workflow 실행 순서를 알아낼 수 없다. CLI, Agent Runtime, Sandbox, MCP 및 Rust Crate 변경은 소스 비교가 필요하다.
+
+`0 commits to main since this release`는 화면을 수집한 순간의 비교 결과다. 다른 브랜치의 작업이나 현재 최신 버전, 정식 출시 계획은 이 수치로 판단할 수 없다.
 
 [[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://semver.org/spec/v2.0.0.html
-- https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [Semantic Versioning 2.0.0](https://semver.org/lang/ko/)

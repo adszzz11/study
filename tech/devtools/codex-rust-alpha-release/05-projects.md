@@ -1,44 +1,52 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 실습 프로젝트 · 재현 기록과 배포 검토
+# 실습 프로젝트 · 배포 근거 정리
 
-## 프로젝트 1. 버그 제보를 재현 가능한 기록으로 바꾸기
+## 1. Assets 196개의 의미 확인하기
 
-가상의 제보는 “Alpha 업데이트 후 CLI 출력이 달라졌다”이다. 기존 검증 버전과 대상 버전을 동일한 조건에서 비교할 수 있게 아래 표를 채운다.
+**목표**는 화면 표시 수와 API가 반환한 파일 수를 각각 기록하고 차이가 있다면 설명할 근거를 찾는 것이다. Bash에서 GitHub CLI와 jq로 메타데이터만 조회한다.
 
-| 기록 항목 | 기준 환경 | 비교 환경 |
-|---|---|---|
-| 버전 | 기존 검증 버전 기록 | `0.181.0-alpha.20` |
-| 전체 Commit SHA | 조사 필요 | `11dcfa8` 접두사만 확인 |
-| OS / CPU / 설정 | 기록 필요 | 기준과 동일하게 구성 |
-| 입력 | 비밀값 없는 최소 예제 | 같은 예제 사용 |
-| 출력 / 종료 코드 | 관찰값 기록 | 미실행 |
+```bash
+(
+  set -eo pipefail
+  repo=openai/codex
+  tag=rust-v0.181.0-alpha.22
+  id=$(gh api "repos/$repo/releases/tags/$tag" | jq -er '.id | numbers')
+  gh api --paginate "repos/$repo/releases/$id/assets?per_page=100" |
+    jq -s 'add // [] | {
+      count: length,
+      unique_ids: (map(.id) | unique | length),
+      missing_digest: (map(select(.digest == null)) | length),
+      files: map({id, name, size, digest})
+    }'
+)
+```
 
-- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|태그 검증 실습]]으로 소스 기준점을 기록한다.
-- [ ] 검증 가능한 실행 파일이 있을 때만 격리 환경에서 비교한다.
-- [ ] 입력과 기대 결과, 실제 차이, 반복 횟수를 남긴다. 실행하지 못한 경우 막힌 단계를 적는다.
+- `--paginate`로 모든 페이지를 읽고 `jq -s`로 페이지 배열을 모은다. 명령이 실패하면 부분 출력은 폐기한다.
+- `count`와 `unique_ids`가 다르면 중복 ID를 조사한다. 화면 수와 다르면 조회 시각, 자동 생성 Source archive 포함 여부, 게시 후 파일 변경 여부를 확인한다.
+- 실제 파일명과 설명에서 확인되는 항목만 OS, CPU, 압축 형식, 서명 등으로 분류한다. 모호한 항목은 미분류로 남긴다.
 
-완료 기준은 다른 사람이 같은 조건으로 재시도할 수 있거나, 부족한 자료를 정확히 식별할 수 있는 기록이다.
+**완료 기준**은 화면 수, API 수, 고유 ID 수, digest 누락 수를 구분한 표다. 파일 수에서 지원 플랫폼 수를 추론하지 않는다.
 
-## 프로젝트 2. Assets 검토표 작성
+## 2. 변경 주장 한 건 검토하기
 
-| 확인 대상 | 수집 당시 상태 | 추가로 필요한 근거 |
-|---|---|---|
-| 다운로드 항목 | 2개 표시 | 각 파일명과 URL |
-| 용도 | 미확인 | 소스 아카이브 또는 실행 파일 구분 |
-| 호환성 | 미확인 | macOS·Linux·Windows 및 ARM64·x86_64별 지원 명세 |
-| 무결성과 출처 | 미확인 | 공식 Checksum, 서명과 검증 결과 |
+[공개 Releases](https://github.com/openai/codex/releases)에서 비교할 이전 Tag를 직접 고른다. 동일 계열의 직전 공개본인지 확인하기 어렵다면 선택한 기준과 이유를 명시한다.
 
-**판정 예시** — 현재는 운영 업데이트를 보류하고 기존 검증 버전을 유지한다. 대상 플랫폼의 파일과 출처를 확인하면 격리 실험을 진행한다. 운영 전환은 변경 내역, 회귀 테스트 결과, 이전 버전으로 복구하는 절차까지 검토한 뒤 결정한다.
+| 확인 단계 | 기록할 내용 |
+|---|---|
+| 범위 고정 | 기준 Tag와 대상 Tag, 각각의 전체 SHA |
+| 변경 후보 찾기 | GitHub Compare의 파일 경로, 관련 PR 링크 |
+| 동작 검토 | 동일한 입력에 대한 두 빌드의 결과 또는 관련 테스트 로그 |
+| 결론 작성 | 관찰한 차이, 재현 조건, 아직 알 수 없는 점 |
 
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+예를 들어 “Sandbox 동작이 바뀌었다”는 주장에는 관련 코드와 동작을 보여 주는 테스트가 필요하다. 릴리스 제목만 확보했다면 **판정 보류**로 기록한다. 비교 범위 안에 변경이 있어도 정확한 최초 도입 버전은 추가 확인이 필요하다.
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)

@@ -1,53 +1,43 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Cheatsheet · Codex Rust Alpha 릴리스 확인
+# Codex Alpha 릴리스 확인표
 
-| 바로 찾을 값 | 내용 |
+| 찾는 값 | 수집본 기준 |
 |---|---|
-| 저장소 | `openai/codex` |
-| 태그 | `rust-v0.181.0-alpha.20` |
-| 버전 | `0.181.0-alpha.20` |
-| 기대하는 SHA 접두사 | `11dcfa8` |
-| Release Notes | `Release 0.181.0-alpha.20` |
+| Repository | `openai/codex` |
+| Tag | `rust-v0.181.0-alpha.22` |
+| Commit | `cacd49c` · Verified · `B5690EEEBB952194` |
+| 채널과 게시자 | Pre-release · `github-actions` |
+| Assets | 화면 표시 196개 · 상세 목록 미확인 |
+| 변경 내역 | 제목만 제공 · 기능별 판정 보류 |
 
-## 로컬 조회
-
-태그가 있는 Codex 저장소에서 실행한다.
+## 빠른 조회
 
 ```bash
-ref='refs/tags/rust-v0.181.0-alpha.20^{commit}'
-git rev-parse --verify "$ref"
-git show --no-patch --format=fuller "$ref"
-git log -1 --oneline "$ref"
+tag=rust-v0.181.0-alpha.22
+gh api "repos/openai/codex/releases/tags/$tag" \
+  --jq '[.tag_name,.prerelease,.published_at,.id] | @tsv'
+gh api "repos/openai/codex/commits/$tag" --jq '.sha'
 ```
 
-## 빠른 판단
+## 판단하기 전에
 
-- **정렬** — 같은 기본 버전에서 `alpha.9 < alpha.20`이다. 숫자 식별자는 정수로 비교한다.
-- **재현** — 접두사가 일치하면 전체 SHA와 실행 환경을 기록한다. 불일치하면 저장소와 태그를 다시 확인한다.
-- **배포** — `Assets 2`만으로 바이너리 개수나 지원 OS를 확정할 수 없다.
-- **변경점** — 본문에 설명이 없으면 기능·성능·보안 변화는 미확인으로 둔다.
+- [ ] **재현** — 전체 Tag와 SHA, 조회 시각을 함께 적었다.
+- [ ] **파일 선택** — 파일명에서 OS와 CPU를 확인했다. 모호하면 선택을 보류한다.
+- [ ] **무결성** — 신뢰한 digest와 계산값을 비교했다. Commit 배지만으로 파일을 승인하지 않는다.
+- [ ] **호환성** — 격리 환경에서 기존 설정과 주요 작업을 테스트했다.
+- [ ] **복구** — 기존 버전과 설정을 보존하고 복원 방법을 시험했다. 수집본에는 공식 Rollback 절차가 없다.
 
-## 복사용 기록 양식
+`main`의 추가 Commit 0개는 수집 시점의 값이다. 최신 여부는 [릴리스 목록](https://github.com/openai/codex/releases)에서 다시 확인한다.
 
-```text
-조회 일시와 시간대 =
-태그 / 전체 SHA =
-비교 기준 버전 =
-파일명 / OS / CPU =
-Checksum / 서명 검증 결과 =
-재현 입력 / 관찰 결과 =
-보류 사유 또는 다음 조치 =
-```
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+[[tech/devtools/codex-rust-alpha-release/README|전체 학습 경로]] · [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|서명 검증 범위]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://git-scm.com/docs/git-rev-parse
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)

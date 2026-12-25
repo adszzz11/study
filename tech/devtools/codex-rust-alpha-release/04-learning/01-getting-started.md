@@ -1,53 +1,48 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 시작하기 · Alpha 버전 읽기
+# 시작하기 · 설치 없이 Release 조회하기
 
-## 1. 태그에서 버전 추출
+## 1. 화면에서 기준점 찾기
 
-Python 3.9 이상에서 실행한다. Codex 설치나 네트워크 연결은 필요 없다.
+[Release 페이지](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)에서 Pre-release 배지, Tag, Commit 링크를 찾는다. Commit 링크를 열어 전체 SHA를 복사하고 앞 일곱 글자가 `cacd49c`인지 비교한다.
 
-```python
-tag = "rust-v0.181.0-alpha.20"
-version = tag.removeprefix("rust-v")
-base, pre = version.split("-", 1)
-major, minor, patch = map(int, base.split("."))
-stage, number = pre.split(".")
-print(major, minor, patch, stage, int(number))
+## 2. API에서 같은 Tag 조회하기
+
+GitHub CLI와 jq를 이미 사용할 수 있는 Bash 환경에서 실행한다. 두 도구가 없으면 [[tech/devtools/codex-rust-alpha-release/03-references|참고 자료]]의 Release JSON을 브라우저에서 열어 같은 필드를 찾는다.
+
+```bash
+set -o pipefail
+repo=openai/codex
+tag=rust-v0.181.0-alpha.22
+gh api "repos/$repo/releases/tags/$tag" |
+  jq -e --arg tag "$tag" '
+    select(.tag_name == $tag and .prerelease == true)
+    | {id, tag_name, prerelease, publisher: .author.login,
+       published_at, assets_url, body}'
 ```
 
-예상 출력은 `0 181 0 alpha 20`이다. 여기서 `20`은 Patch가 아니라 Pre-release의 두 번째 식별자다.
+| 필드 | 판독 방법 |
+|---|---|
+| `id` | Assets 목록 조회에 쓰는 Release ID다. Commit SHA와 구분한다. |
+| `prerelease` | 수집본의 Pre-release 배지와 대응하는 값은 `true`다. |
+| `author.login` | API에는 계정명에 `[bot]`이 붙을 수 있다. 반환값을 그대로 기록한다. |
+| `published_at` | 끝이 `Z`이면 UTC다. 수집본의 시각에 임의로 시간대를 붙이지 않는다. |
+| `body` | 새 설명이 추가되었는지 수집본과 대조한다. |
 
-## 2. 정렬 결과 비교
+## 3. 결과가 다를 때
 
-`alpha.9`와 정식 버전은 비교용 가상 값이다. 아래 코드는 기본 버전이 같고 접미사가 `alpha.N`인 경우만 다룬다.
+- `404`라면 저장소, Tag 철자, 접근 가능 여부를 확인한다. `403`이라면 권한과 API 요청 한도를 확인한다.
+- 요청이 성공했는데 출력이 없다면 `select` 조건을 빼고 원래의 `tag_name`과 `prerelease`를 확인한다.
+- Assets 화면이 로딩되지 않으면 개수를 0으로 기록하지 않는다. [[tech/devtools/codex-rust-alpha-release/05-projects|자산 목록 실습]]에서 페이지별로 조회한다.
 
-```python
-samples = ["alpha.9", "alpha.20"]
-print(sorted(samples))
-print(sorted(samples, key=lambda s: int(s.split(".")[1])))
-```
-
-| 방식 | 먼저 오는 값 | 이유 |
-|---|---|---|
-| 문자열 비교 | `alpha.20` | 문자 2가 9보다 앞선다 |
-| 숫자 비교 | `alpha.9` | 정수 9가 20보다 작다 |
-
-## 3. 우선순위 확인
-
-```text
-0.181.0-alpha.9 < 0.181.0-alpha.20 < 0.181.0
-```
-
-SemVer에서 기본 버전이 같으면 Pre-release가 정식 버전보다 우선순위가 낮다. 이 규칙으로 실제 공개 날짜나 안정성을 판정할 수는 없다. 다른 단계와 여러 기본 버전을 함께 다룰 때는 SemVer 전체 규칙을 적용한다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+**완료 기준**은 전체 Tag, 전체 SHA, 게시 시각, 조회 시각을 각각 기록하고 출처를 다시 열 수 있는 것이다.
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://semver.org/spec/v2.0.0.html
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
+- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)

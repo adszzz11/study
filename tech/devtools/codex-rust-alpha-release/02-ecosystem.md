@@ -1,42 +1,39 @@
 ---
-date: 2026-12-25
+date: 2026-12-26
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 릴리스 단계와 채택 전략
+# 릴리스 채널과 배포 방식 비교
 
-## 단계별로 달라지는 검증 질문
+## 어떤 환경에서 평가할까?
 
-아래는 일반적인 릴리스 관례다. 이 사례에서 확인한 단계는 **Alpha**뿐이다.
+아래는 일반적인 개발 단계별 비교다. 이번 자료에서 확인한 채널은 Alpha뿐이다. Codex의 채널 운영 정책이나 지원 기간은 별도 문서가 필요하다.
 
-| 단계 | 핵심 질문 | 변경 가능성 | 평가 환경 |
+| 단계 | 우선 확인할 질문 | 변경 가능성 | 평가 환경 |
 |---|---|---|---|
-| Alpha | 기능이 동작하고 기존 동작이 유지되는가? | 높음 | 격리된 실험 환경 |
-| Beta | 여러 사용자 환경에서 호환되는가? | 비교적 높음 | 제한된 사용자 그룹 |
-| Release Candidate | 배포를 막는 결함이 남았는가? | 상대적으로 낮음 | 사전 운영 환경 |
-| Stable | 실제 부하와 운영 조건을 견디는가? | 상대적으로 낮음 | 운영 환경 |
+| **Alpha · 이번 빌드** | 실험 대상 동작을 재현할 수 있는가? | 높음 | 격리된 개발 환경 |
+| Beta | 기존 도구와 함께 작동하는가? | 비교적 높음 | 통합 테스트 환경 |
+| Release Candidate | 출시를 막는 회귀가 남았는가? | 제한적 | Staging |
+| Stable | 운영 요구와 지원 범위를 충족하는가? | 상대적으로 낮음 | 검증 후 운영 환경 |
 
-## 상황별 선택
+## 어디에서 무엇을 확인할까?
 
-| 전략 | 얻는 것 | 감수할 비용 | 이 사례에서의 선택 |
+| 방식 | 얻는 정보나 이점 | 확인할 사항 | 이번 자료 |
 |---|---|---|---|
-| Alpha 즉시 평가 | 빠른 피드백 | 회귀와 설치 불확실성 | 파일 검증 후 격리 실험 |
-| 버전 고정(Pinning) | 반복 실험의 일관성 | 후속 수정 반영 지연 | 재현 대상의 정확한 버전 기록 |
-| Commit 고정 | 소스 비교 기준 | 빌드 환경 별도 기록 | 전체 SHA 확보 후 소스 조사 |
-| 기존 검증 버전 유지 | 운영 변경 최소화 | 새 기능 평가 지연 | 현재 운영 환경에 권장 |
-| 정식 릴리스 대기 | 추가 검토 시간 | 도입 지연 | 안정성이 우선일 때 |
+| GitHub Releases | Tag별 설명과 파일을 한곳에서 조회 | 대상 파일과 digest | 페이지 확인 |
+| GitHub Actions | 반복 작업 자동화 | Workflow 권한과 실행 결과 | 게시 계정 확인 |
+| Package Manager | 설치와 업데이트 관리 | Alpha 채널과 정확한 버전 고정 | 미확인 |
+| Source Build | 소스와 빌드 절차 검토 | Toolchain과 의존성 고정 | 미확인 |
+| Container Image | 실행 환경 분리 | Image 출처와 digest | 미확인 |
 
-예를 들어 CLI 출력 형식이 바뀌었다는 제보가 들어오면 기존 검증 버전을 비교 기준으로 보존한다. Alpha에서 같은 입력과 설정으로 결과를 얻은 뒤 차이를 기록한다. 제보만으로 Breaking Change를 확정하지 않는다.
+GitHub Actions가 게시 작업을 맡고 GitHub Releases가 결과물을 제공할 수 있다. 두 서비스는 함께 쓰일 수 있다. Package Manager에서 같은 이름을 찾더라도 해당 패키지가 이 Tag로 빌드됐는지는 별도로 확인한다.
 
-## 비교 범위
+## 제품 비교의 한계
 
-GitHub 공통 메뉴에 표시되는 Copilot, Actions, Codespaces는 이 버전의 통합 여부를 보여 주지 않는다. 동일 조건의 벤치마크도 없어 제품 간 성능 순위는 매길 수 없다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+GitHub 탐색 메뉴에 GitHub Copilot이 등장한다는 사실만으로 Codex와의 연동 여부나 성능 차이를 판단할 수 없다. 제품 비교에는 같은 저장소, 과제, 권한 조건에서 얻은 실행 결과가 필요하다.
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- https://semver.org/spec/v2.0.0.html
+- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
