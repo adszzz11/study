@@ -1,29 +1,32 @@
 ---
-date: 2026-12-26
+date: 2026-12-27
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 질문별 참고 자료
+# 조사 질문별 원문 안내
 
-| 질문 | 먼저 볼 원문 | 기록할 근거 |
-|---|---|---|
-| 어떤 빌드인가? | [Release 화면](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22) | Tag, Pre-release 배지, 게시 계정 |
-| 정확한 게시 시각은? | [Tag별 Release JSON](https://api.github.com/repos/openai/codex/releases/tags/rust-v0.181.0-alpha.22) | `published_at` 원문과 시간대 |
-| 어떤 소스와 연결되는가? | [Commit 상세](https://github.com/openai/codex/commit/cacd49c) | 전체 SHA, 서명 상태, 부모 Commit |
-| 파일 목록을 어떻게 읽는가? | [Release Assets API](https://docs.github.com/en/rest/releases/assets#list-release-assets) | Release ID, 페이지별 파일명, 크기, digest |
-| 무엇이 달라졌는가? | [Releases 목록](https://github.com/openai/codex/releases)에서 비교 기준 선택 | 두 Tag와 해당 범위의 diff, PR, 테스트 |
+| 확인할 질문 | 원문과 확인 위치 |
+|---|---|
+| 공식적으로 무엇을 발표했나? | [Release 페이지](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23)의 Pre-release 배지와 본문 |
+| 태그는 어느 소스를 가리키나? | [태그로 Commit 조회](https://api.github.com/repos/openai/codex/commits/rust-v0.181.0-alpha.23)의 최상위 `sha`와 [Commit 화면](https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a)의 Verified 표시 |
+| 어떤 파일이 업로드됐나? | [Release JSON](https://api.github.com/repos/openai/codex/releases/498336837)의 `assets[]`, `zipball_url`, `tarball_url` |
+| 버전 순서는 어떻게 비교하나? | [SemVer 2.0.0](https://semver.org/lang/ko/) 9항과 11항의 사전 배포 식별자 및 우선순위 |
 
-## 출처를 기록하는 법
+## 자료를 갱신하는 법
 
-- 이 노트의 수치와 시각은 제공된 수집본을 기준으로 한다. 링크를 다시 열어 얻은 값은 조회 시각과 함께 별도 행에 적는다.
-- SemVer와 GitHub 문서는 형식과 필드의 의미를 설명한다. 특정 빌드의 테스트 결과는 해당 실행 기록에서 확인한다.
-- 이전 버전은 공개된 Tag 목록에서 선택한다. 번호를 하나 뺀 Tag가 실제로 존재한다고 가정하지 않는다.
+최초 화면 수집 때는 Assets 목록 로딩에 실패했다. 2026-12-27 REST API 조회에서 파일명과 digest를 추가 확인했다. 이후 결과가 다르면 두 시점의 Release ID, `updated_at`, Asset ID와 digest를 함께 기록한다. 파일명이 같아도 내용이 같은지는 digest를 비교해야 알 수 있다.
+
+변경 내역을 조사할 때는 먼저 비교 기준 태그가 실제로 존재하는지 확인한다. [GitHub Compare](https://github.com/openai/codex/compare)에서 기준 태그와 이번 태그를 선택하고, 관련 PR과 테스트 결과를 대조한다.
+
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
-- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)
-- [GitHub · Commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
-- [Semantic Versioning 2.0.0](https://semver.org/lang/ko/)
+- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23
+- https://api.github.com/repos/openai/codex/releases/498336837
+- https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a
+- https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name
+- https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification
+- https://semver.org/lang/ko/

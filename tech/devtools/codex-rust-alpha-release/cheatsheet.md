@@ -1,43 +1,44 @@
 ---
-date: 2026-12-26
+date: 2026-12-27
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Codex Alpha 릴리스 확인표
+# Alpha 릴리스 빠른 조회표
 
-| 찾는 값 | 수집본 기준 |
+| 찾는 값 | 기록 |
 |---|---|
-| Repository | `openai/codex` |
-| Tag | `rust-v0.181.0-alpha.22` |
-| Commit | `cacd49c` · Verified · `B5690EEEBB952194` |
-| 채널과 게시자 | Pre-release · `github-actions` |
-| Assets | 화면 표시 196개 · 상세 목록 미확인 |
-| 변경 내역 | 제목만 제공 · 기능별 판정 보류 |
+| 태그 | `rust-v0.181.0-alpha.23` |
+| Release ID / Commit | `498336837` / `73adfb0` |
+| 게시 시각 | 2026-12-26 20:25:31 KST |
+| 업로드 / 소스 링크 | 194개 / 2개 |
+| Commit 서명 | Verified · `B5690EEEBB952194` |
 
-## 빠른 조회
+## 터미널에서 다시 확인하기
 
 ```bash
-tag=rust-v0.181.0-alpha.22
-gh api "repos/openai/codex/releases/tags/$tag" \
-  --jq '[.tag_name,.prerelease,.published_at,.id] | @tsv'
-gh api "repos/openai/codex/commits/$tag" --jq '.sha'
+gh api repos/openai/codex/releases/498336837 \
+  --jq '[.tag_name, .prerelease, .author.login, (.assets | length)]'
+gh api repos/openai/codex/commits/rust-v0.181.0-alpha.23 --jq '.sha'
 ```
 
-## 판단하기 전에
+## 해석이 헷갈릴 때
 
-- [ ] **재현** — 전체 Tag와 SHA, 조회 시각을 함께 적었다.
-- [ ] **파일 선택** — 파일명에서 OS와 CPU를 확인했다. 모호하면 선택을 보류한다.
-- [ ] **무결성** — 신뢰한 digest와 계산값을 비교했다. Commit 배지만으로 파일을 승인하지 않는다.
-- [ ] **호환성** — 격리 환경에서 기존 설정과 주요 작업을 테스트했다.
-- [ ] **복구** — 기존 버전과 설정을 보존하고 복원 방법을 시험했다. 수집본에는 공식 Rollback 절차가 없다.
+| 보이는 표시 | 확인할 사항 |
+|---|---|
+| `alpha.23` | 이전 공개 횟수는 Release 목록으로 확인한다. |
+| `0 commits to main` | 변경점은 이전 태그를 기준으로 비교한다. |
+| `Verified` | 표시가 붙은 객체를 먼저 확인한다. |
+| `sha256:…` | 동일한 압축 형식의 파일과 대조한다. |
+| `.sigstore` | 서명 대상, issuer, 서명자 신원을 확인한다. |
 
-`main`의 추가 Commit 0개는 수집 시점의 값이다. 최신 여부는 [릴리스 목록](https://github.com/openai/codex/releases)에서 다시 확인한다.
+파일이 다르면 사용을 멈추고 [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|검증 절차]]를 따른다. 배포 판단은 [[tech/devtools/codex-rust-alpha-release/05-projects|검토서]]에 기록한다.
 
-[[tech/devtools/codex-rust-alpha-release/README|전체 학습 경로]] · [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|서명 검증 범위]]
+[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- [GitHub Release · rust-v0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)
-- [GitHub REST API · Releases](https://docs.github.com/en/rest/releases/releases)
+- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23
+- https://api.github.com/repos/openai/codex/releases/498336837
+- https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a
