@@ -1,44 +1,52 @@
 ---
-date: 2026-12-27
+date: 2026-12-28
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# Alpha 릴리스 빠른 조회표
+# Alpha 릴리스 검토 치트시트
 
-| 찾는 값 | 기록 |
-|---|---|
-| 태그 | `rust-v0.181.0-alpha.23` |
-| Release ID / Commit | `498336837` / `73adfb0` |
-| 게시 시각 | 2026-12-26 20:25:31 KST |
-| 업로드 / 소스 링크 | 194개 / 2개 |
-| Commit 서명 | Verified · `B5690EEEBB952194` |
+## 최초 관찰값
 
-## 터미널에서 다시 확인하기
-
-```bash
-gh api repos/openai/codex/releases/498336837 \
-  --jq '[.tag_name, .prerelease, .author.login, (.assets | length)]'
-gh api repos/openai/codex/commits/rust-v0.181.0-alpha.23 --jq '.sha'
+```text
+openai/codex          rust-v0.181.0-alpha.32
+Pre-release           github-actions
+f0f36e6               Verified · B5690EEEBB952194
+Assets                196 (화면 표시)
+main                  +0 commits (수집 당시)
 ```
 
-## 해석이 헷갈릴 때
+## 빠른 조회
 
-| 보이는 표시 | 확인할 사항 |
+인증된 GitHub CLI에서 실행한다. `target_commitish`는 브랜치일 수 있으므로 전체 SHA는 태그를 이용해 따로 조회한다.
+
+```bash
+tag=rust-v0.181.0-alpha.32
+gh release view "$tag" --repo openai/codex \
+  --json tagName,isPrerelease,publishedAt,url
+gh api "repos/openai/codex/commits/$tag" --jq '.sha'
+```
+
+## 채택 전 체크리스트
+
+- [ ] 태그, 전체 SHA, 조회 시각과 시간대를 기록했다.
+- [ ] commit과 태그의 서명 상태를 구분했다.
+- [ ] 파일명, OS, CPU, ABI와 패키지 형식을 확인했다.
+- [ ] 신뢰할 수 있는 digest와 파일 출처를 대조했다.
+- [ ] 기존 버전으로 되돌리는 절차와 회귀 테스트 결과가 있다.
+
+| 관찰 | 판단 |
 |---|---|
-| `alpha.23` | 이전 공개 횟수는 Release 목록으로 확인한다. |
-| `0 commits to main` | 변경점은 이전 태그를 기준으로 비교한다. |
-| `Verified` | 표시가 붙은 객체를 먼저 확인한다. |
-| `sha256:…` | 동일한 압축 형식의 파일과 대조한다. |
-| `.sigstore` | 서명 대상, issuer, 서명자 신원을 확인한다. |
-
-파일이 다르면 사용을 멈추고 [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|검증 절차]]를 따른다. 배포 판단은 [[tech/devtools/codex-rust-alpha-release/05-projects|검토서]]에 기록한다.
+| Verified만 확인 | 파일 출처는 [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|별도 검증]] |
+| 목록 로딩 실패 | 파일 구성 미확인 |
+| digest 불일치 | 실행 중단 및 출처 재확인 |
+| Changelog 미확보 | 기능·성능 변화 판단 보류 |
 
 [[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23
-- https://api.github.com/repos/openai/codex/releases/498336837
-- https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a
+- [Release](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32)
+- [gh release view](https://cli.github.com/manual/gh_release_view)
+- [gh api](https://cli.github.com/manual/gh_api)
