@@ -189,6 +189,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/microagent-diffusion-mri/README|MicroAgent: Agentic Learning for Microstructure Quantification from Diffusion M…]]
 - [[tech/ai/visualize-agent-skill/README|/visualize (open-source skill to visualize anything) (https://aaryan1524.github…]]
 - [[tech/ai/cross-provider-ai-audit/README|Using Opus 5.6? Check your projects/skills with another provider immediately (h…]]
+- [[tech/ai/developer-skills-2027/README|Ask HN: What skills do you want to develop or improve in 2027? (https://news.yc…]]
 
 ## Claude And Prompting
 
