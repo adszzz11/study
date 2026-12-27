@@ -1,44 +1,45 @@
 ---
-date: 2026-12-27
+date: 2026-12-28
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# OpenAI Codex Rust 0.181.0-alpha.23 — Pre-release 배포 및 릴리스 분석
+# OpenAI Codex Rust v0.181.0-alpha.32 릴리스 분석
 
-> **한 줄 정의**: OpenAI가 `openai/codex` 저장소에서 GitHub Actions를 통해 공개한 `rust-v0.181.0-alpha.23` 태그의 사전 배포본이다.
+> **한 줄 정의**: `rust-v0.181.0-alpha.32`는 GitHub Actions가 게시한 OpenAI Codex의 Rust 계열 Pre-release로, 연결된 commit의 서명을 GitHub에서 확인할 수 있다.
 
 ## Overview
 
-2026년 12월 26일 공개된 이 Alpha의 Release notes는 “Release 0.181.0-alpha.23” 한 줄이다. 이 기록으로는 CLI 동작이나 보안 정책이 어떻게 바뀌었는지 알 수 없다. 대신 **어떤 소스가 게시됐고, 받은 파일을 어디까지 신뢰할 수 있는가**를 조사할 수 있다.
+**GitHub에서 commit이 Verified로 보이면 다운로드한 파일도 신뢰할 수 있을까?** 이 릴리스의 commit `f0f36e6`에는 서명 검증 표시가 있지만, 특정 파일이 그 소스에서 빌드됐는지는 별도 증거가 필요하다.
 
-| 질문 | 확인한 근거 |
+| 수집 당시 관찰 | 해석할 때 주의할 점 |
 |---|---|
-| 소스를 다시 찾을 수 있는가? | 태그가 가리키는 Commit은 `73adfb0`이다. |
-| 무엇이 배포됐는가? | GitHub 화면에는 Assets 196개가 표시됐다. REST API는 업로드 파일 194개와 소스 압축본 링크 2개를 구분한다. |
-| 무엇을 검증했는가? | GitHub의 Verified 표시는 Commit에 적용된다. 개별 파일은 별도로 대조해야 한다. |
+| 게시자 `github-actions` | 테스트 통과 여부와 승인 절차는 별도로 확인한다. |
+| Assets 196개 | 플랫폼 수나 실행 파일 수로 환산할 수 없다. |
+| 릴리스 이후 main에 추가된 commit 0개 | 시간이 지나면 달라질 수 있다. |
+
+수집 당시 상세 Release notes와 Assets 목록이 로드되지 않았다. 이 학습에서는 기능 변경을 추정하지 않고, 소스부터 배포 파일까지 어떤 근거를 확인해야 하는지 살펴본다.
 
 ## Learning Path
 
-- [ ] [[tech/devtools/codex-rust-alpha-release/README|학습 안내]]에서 조사할 질문을 고른다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/01-overview|Overview]]에서 태그와 게시 주체를 읽는다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/02-ecosystem|Ecosystem]]에서 검증 목적에 맞는 채널을 고른다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/01-getting-started|시작하기]]에서 API로 릴리스 정보를 재확인한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Deep Dive]]에서 한 파일의 digest를 대조한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/05-projects|Projects]]에서 배포 검토 기록을 만든다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/03-references|References]]에서 주장마다 근거를 확인한다.
-- [ ] [[tech/devtools/codex-rust-alpha-release/cheatsheet|Cheatsheet]]로 판정 기준을 복습한다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/01-overview|Overview]]에서 태그를 분해하고 게시 기록을 읽는다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/02-ecosystem|Ecosystem]]에서 검증 목적에 맞는 배포 채널을 고른다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/03-references|References]]에서 질문별 공식 출처를 찾는다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/01-getting-started|시작하기]]에서 설치 없이 Release와 commit을 대조한다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/04-learning/02-deep-dive|Deep Dive]]에서 파일 검증에 필요한 증거를 구분한다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/05-projects|Projects]]에서 도입 판단 기록을 작성한다.
+- [ ] [[tech/devtools/codex-rust-alpha-release/cheatsheet|Cheatsheet]]로 검토에서 빠진 항목을 확인한다.
 
 ## When To Use
 
-- 특정 Alpha에서 보고된 문제를 재현하기 전에 태그와 소스 SHA를 고정할 때
-- CI가 게시한 파일의 출처와 무결성을 구분하는 실습을 할 때
+- 특정 Alpha에서 회귀가 보고되어 조사할 소스와 배포 파일을 식별할 때
+- GitHub Releases의 게시 기록을 바탕으로 공급망 검증 절차를 설계할 때
 
 ## When Not To Use
 
-- 변경 목록 없이 보안 패치 적용 여부나 설정 호환성을 판단할 때
-- 회귀 테스트와 복구 계획 없이 운영용 CLI를 교체할 때
+- CLI 옵션, 모델 지원, 성능 또는 보안 수정 여부를 확정하려면 변경 내역과 해당 테스트 결과가 필요하다.
+- 운영 버전을 교체하려면 대상 환경의 호환성, 파일 출처와 복구 절차를 먼저 검증해야 한다.
 
 ## Related Notes
 
@@ -48,6 +49,5 @@ status: draft
 
 ## Sources
 
-- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23
-- https://api.github.com/repos/openai/codex/releases/498336837
-- https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a
+- [OpenAI Codex 릴리스 원문](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32)
+- [GitHub의 commit 서명 검증](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
