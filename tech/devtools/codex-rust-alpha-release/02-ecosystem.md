@@ -1,41 +1,48 @@
 ---
-date: 2026-12-28
+date: 2026-12-29
 tags: [tech]
 type: tech-tool-study
 status: draft
 ---
 
-# 검증 목적에 맞는 배포 방식 고르기
+# Ecosystem · 어떤 버전을 어디서 평가할까
 
-## 릴리스 채널 비교
+## 릴리스 단계 선택
 
-아래는 일반적인 관례다. 이번에 확인된 채널은 Alpha이며 Codex가 모든 단계를 운영하는지는 수집 자료로 알 수 없다.
+아래는 일반적인 운영 관행이다. 수집 자료에서 확인된 Codex 단계는 Alpha뿐이다.
 
-| 채널 | 확인할 질문 | 일반적인 시험 환경 | 변경 위험 |
+| 단계 | 확인할 질문 | 변경 가능성 | 평가 환경 |
 |---|---|---|---|
-| Alpha | 초기 변경으로 기존 작업이 깨지는가? | 개발자용 격리 환경 | 높음 |
-| Beta | 다양한 사용자 환경에서도 동작하는가? | Staging | 중간 |
-| Release Candidate | 배포를 막을 결함이 남았는가? | 운영과 유사한 환경 | 비교적 낮음 |
-| Stable | 검증한 작업을 지속적으로 반복할 수 있는가? | 일상 개발·운영 | 상대적으로 낮음 |
+| Alpha | 새 동작이 기존 작업을 깨뜨리는가? | 높음 | 격리된 실험 환경 |
+| Beta | 여러 환경에서 호환되는가? | 중간 | 통합 테스트 |
+| Release Candidate | 출시를 막는 결함이 남았는가? | 비교적 낮음 | Staging |
+| Stable | 운영 기준을 계속 충족하는가? | 유지보수 중심 | 검증 후 Production |
 
-## 무엇을 고정할 것인가
+## 도입 전략 비교
 
-채널을 고른 뒤에는 재현하려는 대상을 정한다. 같은 Alpha에서도 소스 빌드와 배포 파일 실행은 서로 다른 결과를 낼 수 있다.
+| 전략 | 얻는 것 | 비용 또는 위험 | 권장 대상 |
+|---|---|---|---|
+| Alpha 직접 평가 | 빠른 피드백 | 예상 밖 동작 | 개인 실험 |
+| Version Pinning | 동일 버전 재실행 | 업데이트와 보안 패치 추적 | 팀 공용 환경 |
+| Stable과 Alpha 병행 | 동일 입력에서 차이 식별 | 환경 두 개를 유지 | Regression CI |
+| Canary Deployment | 영향 범위 제한 | 모니터링과 복구 절차 필요 | 일부 사용자 대상 시범 운영 |
+| 최신 버전 자동 추적 | 새 버전 조기 감지 | 실행마다 기준이 바뀔 수 있음 | 격리된 탐색용 CI |
 
-| 선택 | 장점 | 비용 또는 한계 |
+**팀 도입 예시** — 공용 버전은 고정하고 별도 CI에서 Alpha를 비교한다. 권한 요청이 늘거나 기존 설정을 읽지 못하면 확대를 중단한다. 이 기준은 평가 예시이며 이번 버전의 장애 보고가 아니다.
+
+## 배포 설계 비교
+
+| 관찰한 방식 | 대안 | 선택 기준 |
 |---|---|---|
-| Alpha 버전 고정 | 보고된 초기 버전으로 비교 범위를 좁힌다. | 미검증 동작과 호환성 위험이 있다. |
-| Stable 버전 고정 | 일상 작업의 비교 기준을 유지한다. | 새 변경이 늦게 반영될 수 있다. |
-| main 직접 빌드 | 최신 소스에서 문제가 지속되는지 살핀다. | 브랜치가 이동하므로 빌드 시점의 SHA를 기록해야 한다. |
-| 전체 commit SHA 고정 | 특정 소스 상태를 다시 찾는다. | Toolchain과 의존성도 기록해야 빌드를 비교할 수 있다. |
-| Release Asset 고정 | 사용자가 받은 파일로 재현할 수 있다. | 파일명, 대상 환경, digest와 출처 확인이 필요하다. |
+| Git Tag | 전체 SHA 고정 | 사람이 읽을 이름과 소스 재식별 필요성 |
+| github-actions 게시 | 수동 게시 | 반복 작업량과 승인 기록 |
+| GitHub Release Assets | 자체 Artifact Registry | 접근 제어와 보존 기간 |
+| GitHub Verified Commit | 조직이 관리하는 서명 키와 검증 정책 | 신뢰할 서명자 범위 |
+| Pre-release 표시 | 내부 배포 채널 분리 | 사용자에게 표시할지, 배포 대상까지 제한할지 |
 
-**예시** 사용자가 Alpha 설치 후 오류를 보고했다면 같은 파일과 환경으로 재현하는 것이 첫 단계다. 이후 원인을 좁힐 때는 정상 동작한 버전과 문제 버전의 전체 SHA를 비교한다. 처음부터 main만 빌드하면 그 사이에 반영된 변경이 결과에 섞인다.
-
-[[tech/devtools/codex-rust-alpha-release/README|학습 경로로 돌아가기]]
+각 대안은 설계 선택지다. Codex가 해당 방식을 지원하는지는 이번 자료에 나오지 않는다.
 
 ## Sources
 
-- [Codex Alpha](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32)
-- [GitHub Releases의 태그와 배포 파일](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
-- [SemVer의 사전 공개 버전 규칙](https://semver.org/lang/ko/)
+- https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34
+- https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
