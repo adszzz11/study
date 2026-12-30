@@ -156,6 +156,7 @@ CLI, 개발 워크플로우, QA, 엔지니어링 사고방식 지도.
 - [[tech/devtools/coding-agent-refusal-routing/README|Show HN: Pi, Claude Code and OpenCode plugin that switches when you hit refusal…]]
 - [[tech/devtools/claude-code-patch-release/README|v2.1.356 (https://github.com/anthropics/claude-code/releases/tag/v2.1.356)]]
 - [[tech/devtools/claude-code-auto-mode/README|v2.1.358 (https://github.com/anthropics/claude-code/releases/tag/v2.1.358)]]
+- [[tech/devtools/fire-i-js/README|Fire i js]]
 
 ## Bridge Notes
 
