@@ -192,6 +192,7 @@ AI agent, LLM tooling, prompt/runtime, local model, browser agent 학습 지도.
 - [[tech/ai/developer-skills-2027/README|Ask HN: What skills do you want to develop or improve in 2027? (https://news.yc…]]
 - [[tech/ai/ai-coding-deskilling/README|The great de-skilling of tech workers (https://johncodes.com/archive/2026/12-29…]]
 - [[tech/ai/multi-agent-routing/README|How Many Agents Can an LLM Route Over? Accuracy, Latency, and Cost in a Product…]]
+- [[tech/ai/agentic-materials-simulations/README|Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations (https:/…]]
 
 ## Claude And Prompting
 
